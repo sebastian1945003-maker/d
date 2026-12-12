@@ -1,9 +1,0 @@
-﻿abused_prisoner_modifier = {
-	icon = health_negative
-	health = -0.25
-}
-
-abuser_ruler_modifier = {
-	icon = dread_positive
-	general_opinion = -10
-}
