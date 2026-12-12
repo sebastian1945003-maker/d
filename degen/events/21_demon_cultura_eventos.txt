@@ -1,0 +1,282 @@
+namespace = demon_culture_event
+
+# ==============================================================================
+# 0001: DUELO POR EL CONSEJO (Tradición 3: Ley del Más Cruel)
+# ==============================================================================
+demon_culture_event.0001 = {
+	type = character_event
+	title = demon_culture_event.0001.t
+	desc = demon_culture_event.0001.desc
+	theme = martial
+
+	trigger = {
+		is_landed = yes
+		any_courtier = {
+			is_adult = yes
+			is_imprisoned = no
+			prowess >= 15
+			NOT = { this = root }
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				prowess >= 15
+				NOT = { this = root }
+			}
+			save_scope_as = retador_consejo
+		}
+	}
+
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:retador_consejo animation = rage }
+
+	option = {
+		name = demon_culture_event.0001.a
+		add_dread = 20
+		add_prestige = 200
+		add_stress = -25
+		scope:retador_consejo = {
+			add_prowess_skill = 2
+			add_opinion = { target = root modifier = love_opinion opinion = 30 }
+		}
+	}
+
+	option = {
+		name = demon_culture_event.0001.b
+		add_dread = 15
+		add_prestige = 150
+	}
+}
+
+# ==============================================================================
+# 0002: CONQUISTA DE ALCOBA EXTRANJERA (Tradición 1: Conquistadores sin Fronteras)
+# ==============================================================================
+demon_culture_event.0002 = {
+	type = character_event
+	title = demon_culture_event.0002.t
+	desc = demon_culture_event.0002.desc
+	theme = seduce
+
+	trigger = {
+		is_adult = yes
+		any_living_character = {
+			is_adult = yes
+			is_imprisoned = no
+			in_diplomatic_range = root
+			NOT = { culture = culture:demon_culture }
+			NOT = { has_trait = angel }
+		}
+	}
+
+	immediate = {
+		random_living_character = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				in_diplomatic_range = root
+				NOT = { culture = culture:demon_culture }
+				NOT = { has_trait = angel }
+			}
+			save_scope_as = presa_extranjera
+		}
+	}
+
+	left_portrait = { character = root animation = flirtation outfit_tags = { no_clothes } }
+	right_portrait = { character = scope:presa_extranjera animation = love outfit_tags = { no_clothes } }
+
+	option = {
+		name = demon_culture_event.0002.a
+		set_relation_lover = scope:presa_extranjera
+		had_sex_with_effect = {
+			CHARACTER = scope:presa_extranjera
+			PREGNANCY_CHANCE = 35
+		}
+		add_prestige = 250
+		if = {
+			limit = { exists = dynasty }
+			dynasty = { add_dynasty_prestige = 150 }
+		}
+		add_hook = {
+			type = loyalty_hook
+			target = scope:presa_extranjera
+		}
+	}
+
+	option = {
+		name = demon_culture_event.0002.b
+		add_stress = -30
+		add_prestige = 150
+	}
+}
+
+# ==============================================================================
+# 0003: EL BANQUETE DE DEPREDADORES (Tradición 7: Banquete de Depredadores y Bastardos)
+# ==============================================================================
+demon_culture_event.0003 = {
+	type = character_event
+	title = demon_culture_event.0003.t
+	desc = demon_culture_event.0003.desc
+	theme = intrigue
+
+	trigger = { is_landed = yes }
+
+	left_portrait = { character = root animation = schadenfreude }
+
+	option = {
+		name = demon_culture_event.0003.a
+		add_stress = -100
+		add_prestige = 200
+		add_dread = 15
+	}
+
+	option = {
+		name = demon_culture_event.0003.b
+		every_child = {
+			limit = { has_trait = bastard }
+			remove_trait = bastard
+			add_trait = legitimized_bastard
+			add_character_modifier = { modifier = sangre_pasional }
+		}
+		add_prestige = 200
+	}
+}
+
+# ==============================================================================
+# 0004: BOTÍN DE CAUTIVOS EXTRANJEROS (Tradición 5: Cazadores de Cautivos)
+# ==============================================================================
+demon_culture_event.0004 = {
+	type = character_event
+	title = demon_culture_event.0004.t
+	desc = demon_culture_event.0004.desc
+	theme = martial
+
+	trigger = { is_landed = yes }
+
+	left_portrait = { character = root animation = schadenfreude }
+
+	option = {
+		name = demon_culture_event.0004.a
+		add_gold = 350
+		add_prestige = 200
+		while = {
+			count = 2
+			create_character = {
+				employer = root
+				age = { 18 35 }
+				culture = root.culture
+				faith = faith:catholic
+				random_traits = yes
+				save_scope_as = cautivo_saqueo
+			}
+			scope:cautivo_saqueo = {
+				imprison = { target = root type = dungeon }
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 0005: LA CONJURA DEL NIDO DE VÍBORAS (Tradición 2: Nido de Víboras Cortesanas)
+# ==============================================================================
+demon_culture_event.0005 = {
+	type = character_event
+	title = demon_culture_event.0005.t
+	desc = demon_culture_event.0005.desc
+	theme = intrigue
+
+	trigger = {
+		any_vassal = { is_alive = yes NOT = { has_trait = angel } }
+	}
+
+	immediate = {
+		random_vassal = {
+			limit = { is_alive = yes NOT = { has_trait = angel } }
+			save_scope_as = vibora_vasallo
+		}
+	}
+
+	left_portrait = { character = root animation = scheme }
+	right_portrait = { character = scope:vibora_vasallo animation = fear }
+
+	option = {
+		name = demon_culture_event.0005.a
+		add_hook = {
+			type = loyalty_hook
+			target = scope:vibora_vasallo
+		}
+		add_character_modifier = {
+			modifier = maestro_de_la_traicion_global
+			years = 10
+		}
+		add_stress = -35
+		add_prestige = 200
+	}
+
+	option = {
+		name = demon_culture_event.0005.b
+		add_gold = 250
+		add_dread = 15
+	}
+}
+
+# ==============================================================================
+# 0006: TAMBORES DEL CAOS EXPANSIVO (Tradición 4: Imperio del Caos Expansivo)
+# ==============================================================================
+demon_culture_event.0006 = {
+	type = character_event
+	title = demon_culture_event.0006.t
+	desc = demon_culture_event.0006.desc
+	theme = martial
+
+	trigger = {
+		is_landed = yes
+		is_at_war = no
+	}
+
+	left_portrait = { character = root animation = rage }
+
+	option = {
+		name = demon_culture_event.0006.a
+		add_prestige = 500
+		add_martial_skill = 2
+		add_dread = 20
+	}
+
+	option = {
+		name = demon_culture_event.0006.b
+		add_gold = 300
+		add_stewardship_skill = 1
+	}
+}
+
+# ==============================================================================
+# 0007: BASTIONES DE LAS TIERRAS SOMBRÍAS (Tradición 8: Sangre Antigua)
+# ==============================================================================
+demon_culture_event.0007 = {
+	type = character_event
+	title = demon_culture_event.0007.t
+	desc = demon_culture_event.0007.desc
+	theme = stewardship
+
+	trigger = { is_landed = yes }
+
+	left_portrait = { character = root animation = schadenfreude }
+
+	option = {
+		name = demon_culture_event.0007.a
+		every_directly_owned_province = {
+			county = {
+				change_county_control = 25
+				add_county_modifier = {
+					modifier = sombra_de_terror_regional
+					years = 10
+				}
+			}
+		}
+		add_dread = 20
+	}
+}

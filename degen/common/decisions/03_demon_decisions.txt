@@ -1,0 +1,69 @@
+# ==============================================================================
+# DECISIONES MASIVAS DEL RASGO DEMON (Conde o superior)
+# ==============================================================================
+
+# 1. Corromper a todos los vasallos y cortesanos (20 Fame + 16 Personality + Absolute Demloyal)
+demon_corromper_subditos_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_intrigue.dds"
+	desc = demon_corromper_subditos_decision_desc
+	selection_tooltip = demon_corromper_subditos_decision_tooltip
+
+	is_shown = {
+		has_trait = demon
+		highest_held_title_tier >= tier_county
+	}
+
+	is_valid = {
+		highest_held_title_tier >= tier_county
+	}
+
+	effect = {
+		trigger_event = demon_mod_event.0030
+	}
+
+	ai_check_interval = 0
+}
+
+# 2. Convertir la Cultura de todos los vasallos, cortesanos y caballeros a la Cultura 'demon'
+demon_convertir_cultura_subditos_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	desc = demon_convertir_cultura_subditos_decision_desc
+	selection_tooltip = demon_convertir_cultura_subditos_decision_tooltip
+
+	is_shown = {
+		has_trait = demon
+		highest_held_title_tier >= tier_county
+	}
+
+	is_valid = {
+		highest_held_title_tier >= tier_county
+	}
+
+	effect = {
+		trigger_event = demon_mod_event.0031
+	}
+
+	ai_check_interval = 0
+}
+
+# 3. Convertir la Religión de todos los vasallos, cortesanos y caballeros a la Fe 'demon'
+demon_convertir_religion_subditos_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	desc = demon_convertir_religion_subditos_decision_desc
+	selection_tooltip = demon_convertir_religion_subditos_decision_tooltip
+
+	is_shown = {
+		has_trait = demon
+		highest_held_title_tier >= tier_county
+	}
+
+	is_valid = {
+		highest_held_title_tier >= tier_county
+	}
+
+	effect = {
+		trigger_event = demon_mod_event.0032
+	}
+
+	ai_check_interval = 0
+}

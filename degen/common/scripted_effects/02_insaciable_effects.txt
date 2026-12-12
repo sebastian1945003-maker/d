@@ -1,0 +1,126 @@
+# ==============================================================================
+# EFECTO CENTRAL DE CONSECUENCIAS DEL RASGO INSACIABLE
+# Parámetros:
+#   VICTIMA = scope del NPC afectado
+#   NIVEL = 1, 2 o 3
+# ==============================================================================
+insaciable_aplicar_consecuencias_victima = {
+	$VICTIMA$ = { save_scope_as = ins_victima }
+
+	# Registra el acto íntimo y aplica reglas de embarazo bidireccional
+	had_sex_with_effect = {
+		CHARACTER = scope:ins_victima
+		PREGNANCY_CHANCE = 0
+	}
+	dos_generos_aplicar_embarazo_effect = {
+		SUJETO_A = root
+		SUJETO_B = scope:ins_victima
+		ES_PRISION = no
+	}
+
+	# ----------------- NIVEL 1 -----------------
+	if = {
+		limit = { $NIVEL$ = 1 }
+		scope:ins_victima = {
+			add_character_modifier = { modifier = insaciable_victima_lvl1_modifier years = 5 }
+			add_opinion = { target = root modifier = insaciable_victima_lvl1_opinion }
+		}
+		# Si NO es amigo, amante, alma gemela o cónyuge -> Genera crimen Nivel 1
+		if = {
+			limit = {
+				scope:ins_victima = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_best_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						is_spouse_of = root
+						is_concubine_of = root
+					}
+				}
+			}
+			add_secret = {
+				type = secret_insaciable_crime_lvl1
+				target = scope:ins_victima
+			}
+		}
+	}
+
+	# ----------------- NIVEL 2 -----------------
+	else_if = {
+		limit = { $NIVEL$ = 2 }
+		scope:ins_victima = {
+			add_character_modifier = { modifier = insaciable_victima_lvl2_modifier years = 10 }
+			add_opinion = { target = root modifier = insaciable_victima_lvl2_opinion }
+		}
+		# Incluso si es amigo/amante, genera crimen (Nivel 1 para conocidos, Nivel 2 para el resto)
+		if = {
+			limit = {
+				scope:ins_victima = {
+					OR = {
+						has_relation_friend = root
+						has_relation_best_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						is_spouse_of = root
+						is_concubine_of = root
+					}
+				}
+			}
+			add_secret = {
+				type = secret_insaciable_crime_lvl1
+				target = scope:ins_victima
+			}
+		}
+		else = {
+			add_secret = {
+				type = secret_insaciable_crime_lvl2
+				target = scope:ins_victima
+			}
+		}
+	}
+
+	# ----------------- NIVEL 3 -----------------
+	else_if = {
+		limit = { $NIVEL$ = 3 }
+		scope:ins_victima = {
+			add_character_modifier = { modifier = insaciable_victima_lvl3_modifier years = 20 }
+			add_opinion = { target = root modifier = insaciable_victima_lvl3_opinion }
+		}
+		# Incluso si es amigo/amante, genera crimen Nivel 2; para el resto Nivel 3 (castigo de muerte)
+		if = {
+			limit = {
+				scope:ins_victima = {
+					OR = {
+						has_relation_friend = root
+						has_relation_best_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						is_spouse_of = root
+						is_concubine_of = root
+					}
+				}
+			}
+			add_secret = {
+				type = secret_insaciable_crime_lvl2
+				target = scope:ins_victima
+			}
+		}
+		else = {
+			add_secret = {
+				type = secret_insaciable_crime_lvl3
+				target = scope:ins_victima
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# RESETEO DE ESTRÉS A CERO PARA EL PORTADOR DE INSACIABLE
+# ==============================================================================
+insaciable_resetear_estres_cero = {
+	if = {
+		limit = { has_trait = insaciable }
+		add_stress = -400
+	}
+}

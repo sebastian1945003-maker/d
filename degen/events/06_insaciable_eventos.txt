@@ -1,0 +1,322 @@
+namespace = insaciable_mod_event
+
+# ==============================================================================
+# PULSO CADA 7 DÍAS: AUMENTO DE ESTRÉS Y CHEQUEO DE NIVELES 1, 2 Y 3
+# ==============================================================================
+insaciable_mod_event.0001 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		has_trait = insaciable
+	}
+
+	immediate = {
+		# Sube el estrés significativamente cada 7 días si no está en prisión
+		if = {
+			limit = { is_imprisoned = no }
+			add_stress = 20
+		}
+
+		# Programa el siguiente pulso en exactamente 7 días
+		trigger_event = {
+			id = insaciable_mod_event.0001
+			days = 7
+		}
+
+		# Si no está en prisión y tiene estrés >= 100 (Nivel 1, 2 o 3), dispara el evento correspondiente
+		if = {
+			limit = {
+				is_imprisoned = no
+				stress >= 100
+				NOT = { has_character_flag = insaciable_evento_en_curso }
+			}
+			add_character_flag = {
+				flag = insaciable_evento_en_curso
+				days = 6
+			}
+			if = {
+				limit = { stress_level >= 3 }
+				trigger_event = insaciable_mod_event.0004
+			}
+			else_if = {
+				limit = { stress_level = 2 }
+				trigger_event = insaciable_mod_event.0003
+			}
+			else = {
+				trigger_event = insaciable_mod_event.0002
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# NIVEL 1 DE ESTRÉS: 1 NPC ALEATORIO (MISMO RANGO O INFERIOR)
+# ==============================================================================
+insaciable_mod_event.0002 = {
+	type = character_event
+	title = insaciable_mod_event.0002.t
+	desc = insaciable_mod_event.0002.desc
+	theme = seduce
+
+	override_background = {
+		reference = corridor_night
+	}
+
+	immediate = {
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl1 = yes
+			}
+			save_scope_as = insaciable_npc_1
+		}
+	}
+
+	left_portrait = {
+		character = root
+		animation = lust
+		outfit_tags = { no_clothes }
+	}
+	right_portrait = {
+		character = scope:insaciable_npc_1
+		animation = shock
+		outfit_tags = { no_clothes }
+	}
+
+	# Opción A: Ceder al impulso (Estrés baja a 0 + consecuencias Nivel 1)
+	option = {
+		name = insaciable_mod_event.0002.a
+		trigger = { exists = scope:insaciable_npc_1 }
+
+		insaciable_aplicar_consecuencias_victima = {
+			VICTIMA = scope:insaciable_npc_1
+			NIVEL = 1
+		}
+		insaciable_resetear_estres_cero = yes
+	}
+
+	# Opción B: Reprimir el impulso (Sube el estrés)
+	option = {
+		name = insaciable_mod_event.0002.b
+		add_stress = 35
+	}
+}
+
+# ==============================================================================
+# NIVEL 2 DE ESTRÉS: 3 NPCs ALEATORIOS (HASTA 1 RANGO SUPERIOR O INFERIOR)
+# ==============================================================================
+insaciable_mod_event.0003 = {
+	type = character_event
+	title = insaciable_mod_event.0003.t
+	desc = insaciable_mod_event.0003.desc
+	theme = seduce
+
+	override_background = {
+		reference = corridor_night
+	}
+
+	immediate = {
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl2 = yes
+			}
+			save_scope_as = insaciable_npc_1
+		}
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl2 = yes
+				NOT = { this = scope:insaciable_npc_1 }
+			}
+			save_scope_as = insaciable_npc_2
+		}
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl2 = yes
+				NOT = { this = scope:insaciable_npc_1 }
+				NOT = { this = scope:insaciable_npc_2 }
+			}
+			save_scope_as = insaciable_npc_3
+		}
+	}
+
+	left_portrait = {
+		character = root
+		animation = lust
+		outfit_tags = { no_clothes }
+	}
+	right_portrait = {
+		character = scope:insaciable_npc_1
+		animation = fear
+		outfit_tags = { no_clothes }
+	}
+	lower_left_portrait = {
+		character = scope:insaciable_npc_2
+	}
+	lower_right_portrait = {
+		character = scope:insaciable_npc_3
+	}
+
+	# Opción A: Ceder al impulso con los 3 NPCs (Estrés baja a 0 + consecuencias graves Nivel 2)
+	option = {
+		name = insaciable_mod_event.0003.a
+		trigger = { exists = scope:insaciable_npc_1 }
+
+		insaciable_aplicar_consecuencias_victima = {
+			VICTIMA = scope:insaciable_npc_1
+			NIVEL = 2
+		}
+		if = {
+			limit = { exists = scope:insaciable_npc_2 }
+			insaciable_aplicar_consecuencias_victima = {
+				VICTIMA = scope:insaciable_npc_2
+				NIVEL = 2
+			}
+		}
+		if = {
+			limit = { exists = scope:insaciable_npc_3 }
+			insaciable_aplicar_consecuencias_victima = {
+				VICTIMA = scope:insaciable_npc_3
+				NIVEL = 2
+			}
+		}
+		insaciable_resetear_estres_cero = yes
+	}
+
+	# Opción B: Reprimir el impulso (Aumenta el estrés fuertemente)
+	option = {
+		name = insaciable_mod_event.0003.b
+		add_stress = 50
+	}
+}
+
+# ==============================================================================
+# NIVEL 3 DE ESTRÉS: 5 NPCs ALEATORIOS (CUALQUIER RANGO)
+# ==============================================================================
+insaciable_mod_event.0004 = {
+	type = character_event
+	title = insaciable_mod_event.0004.t
+	desc = insaciable_mod_event.0004.desc
+	theme = seduce
+
+	override_background = {
+		reference = corridor_night
+	}
+
+	immediate = {
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl3 = yes
+			}
+			save_scope_as = insaciable_npc_1
+		}
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl3 = yes
+				NOT = { this = scope:insaciable_npc_1 }
+			}
+			save_scope_as = insaciable_npc_2
+		}
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl3 = yes
+				NOT = { this = scope:insaciable_npc_1 }
+				NOT = { this = scope:insaciable_npc_2 }
+			}
+			save_scope_as = insaciable_npc_3
+		}
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl3 = yes
+				NOT = { this = scope:insaciable_npc_1 }
+				NOT = { this = scope:insaciable_npc_2 }
+				NOT = { this = scope:insaciable_npc_3 }
+			}
+			save_scope_as = insaciable_npc_4
+		}
+		random_living_character = {
+			limit = {
+				in_diplomatic_range = root
+				insaciable_rango_valido_lvl3 = yes
+				NOT = { this = scope:insaciable_npc_1 }
+				NOT = { this = scope:insaciable_npc_2 }
+				NOT = { this = scope:insaciable_npc_3 }
+				NOT = { this = scope:insaciable_npc_4 }
+			}
+			save_scope_as = insaciable_npc_5
+		}
+	}
+
+	left_portrait = {
+		character = root
+		animation = madness
+		outfit_tags = { no_clothes }
+	}
+	right_portrait = {
+		character = scope:insaciable_npc_1
+		animation = terror
+		outfit_tags = { no_clothes }
+	}
+	lower_left_portrait = {
+		character = scope:insaciable_npc_2
+	}
+	lower_center_portrait = {
+		character = scope:insaciable_npc_3
+	}
+	lower_right_portrait = {
+		character = scope:insaciable_npc_4
+	}
+
+	# Opción A: Ceder al frenesí con los 5 NPCs (Estrés baja a 0 + consecuencias máximas con pena de muerte)
+	option = {
+		name = insaciable_mod_event.0004.a
+		trigger = { exists = scope:insaciable_npc_1 }
+
+		insaciable_aplicar_consecuencias_victima = {
+			VICTIMA = scope:insaciable_npc_1
+			NIVEL = 3
+		}
+		if = {
+			limit = { exists = scope:insaciable_npc_2 }
+			insaciable_aplicar_consecuencias_victima = {
+				VICTIMA = scope:insaciable_npc_2
+				NIVEL = 3
+			}
+		}
+		if = {
+			limit = { exists = scope:insaciable_npc_3 }
+			insaciable_aplicar_consecuencias_victima = {
+				VICTIMA = scope:insaciable_npc_3
+				NIVEL = 3
+			}
+		}
+		if = {
+			limit = { exists = scope:insaciable_npc_4 }
+			insaciable_aplicar_consecuencias_victima = {
+				VICTIMA = scope:insaciable_npc_4
+				NIVEL = 3
+			}
+		}
+		if = {
+			limit = { exists = scope:insaciable_npc_5 }
+			insaciable_aplicar_consecuencias_victima = {
+				VICTIMA = scope:insaciable_npc_5
+				NIVEL = 3
+			}
+		}
+		insaciable_resetear_estres_cero = yes
+	}
+
+	# Opción B: Reprimir el impulso (Sube el estrés aún más -> activa las crisis/muerte normales de CK3)
+	option = {
+		name = insaciable_mod_event.0004.b
+		add_stress = 75
+	}
+}

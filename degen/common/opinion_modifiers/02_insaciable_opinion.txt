@@ -1,0 +1,20 @@
+insaciable_victima_lvl1_opinion = {
+	opinion = -60
+	imprisonment_reason = yes
+	decaying = no
+}
+
+insaciable_victima_lvl2_opinion = {
+	opinion = -120
+	imprisonment_reason = yes
+	revoke_title_reason = yes
+	decaying = no
+}
+
+insaciable_victima_lvl3_opinion = {
+	opinion = -200
+	imprisonment_reason = yes
+	revoke_title_reason = yes
+	execute_reason = yes
+	decaying = no
+}

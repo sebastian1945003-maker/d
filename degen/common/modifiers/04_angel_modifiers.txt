@@ -1,0 +1,44 @@
+# Modificador acumulable que aumenta cada mes +100 opinión general y +100 atracción
+angel_aura_celestial_mensual_modifier = {
+	icon = piety_positive
+	general_opinion = 100
+	attraction_opinion = 100
+}
+
+# Bendición de salud super grande tras encuentro con un Ángel
+angel_bendicion_salud_modifier = {
+	icon = health_positive
+	health = 5.0
+	disease_outbreak_chance = -100
+	negate_health_penalty_add = 5.0
+}
+
+# Inmunidad a la peste durante 100 años para los súbditos bendecidos
+angel_inmunidad_peste_100_modifier = {
+	icon = health_positive
+	health = 2.0
+	disease_outbreak_chance = -100
+	epidemic_resistance = 100
+}
+
+# Recompensa gloriosa tras destruir a un Demon con Obliterate
+angel_obliterate_gloria_modifier = {
+	icon = piety_positive
+	general_opinion = 250
+	attraction_opinion = 250
+	monthly_piety = 50.0
+	monthly_prestige = 50.0
+	monthly_dynasty_prestige = 25.0
+	monthly_influence = 25.0
+}
+
+# Modificador de renuncia mundana tras entregar tierras al Ángel (+100 skills, 0 Intriga)
+angel_renuncia_mundana_modifier = {
+	icon = learning_positive
+	diplomacy = 100
+	martial = 100
+	stewardship = 100
+	learning = 100
+	prowess = 100
+	intrigue = -100
+}

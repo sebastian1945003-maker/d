@@ -1,0 +1,96 @@
+# ==============================================================================
+# DOCTRINAS Y PRECEPTOS VISIBLES DE LA RELIGIÓN ANGEL
+# ==============================================================================
+
+doctrine_pilgrimage_attitude = {
+	group = "main_group"
+
+	doctrine_pilgrimage_mandatory = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			monthly_piety = 1.0
+			pilgrimage_cost_mult = -0.25
+		}
+		traits = {
+			virtues = { pilgrim = 2 }
+		}
+	}
+}
+
+doctrine_theism = {
+	group = "main_group"
+
+	doctrine_theism_monotheism = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			same_faith_opinion = 10
+		}
+	}
+}
+
+doctrine_monasticism_attitude = {
+	group = "clerical"
+
+	doctrine_monasticism_encouraged = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		parameters = {
+			monasticism_active = yes
+		}
+		traits = {
+			virtues = { devoted = 2 }
+		}
+	}
+}
+
+doctrine_sacraments_attitude = {
+	group = "clerical"
+
+	doctrine_sacraments_central = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			monthly_piety_gain_mult = 0.15
+		}
+	}
+}
+
+doctrine_family_rites = {
+	group = "precepts"
+
+	doctrine_family_rites_sacred = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			close_relative_opinion = 15
+			fertility = 0.15
+		}
+	}
+}
+
+doctrine_usury = {
+	group = "precepts"
+
+	doctrine_usury_discouraged = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			monthly_piety = 0.5
+		}
+		traits = {
+			virtues = { generous = 1 }
+			sins = { greedy = -1 }
+		}
+	}
+}
+
+doctrine_dietary = {
+	group = "precepts"
+
+	doctrine_dietary_temperate_clergy = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			health = 0.25
+		}
+		traits = {
+			virtues = { temperate = 2 }
+			sins = { gluttonous = -2 }
+		}
+	}
+}

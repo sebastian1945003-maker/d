@@ -1,0 +1,33 @@
+custodios_de_la_luz = {
+	type = heavy_infantry
+	icon = heavy_infantry
+
+	damage = 45
+	toughness = 85
+	pursuit = 20
+	screen = 60
+
+	terrain_bonus = {
+		plains = { toughness = 25 damage = 15 }
+		hills = { toughness = 25 }
+		mountains = { toughness = 30 }
+		forest = { toughness = 20 }
+	}
+
+	counters = {
+		skirmishers = 2.0
+		heavy_cavalry = 1.5
+		pikemen = 1.5
+	}
+
+	can_recruit = {
+		culture = { has_cultural_parameter = unlock_maa_custodios_de_la_luz }
+	}
+
+	buy_cost = { gold = 75 }
+	low_maintenance_cost = { gold = 0.20 }
+	high_maintenance_cost = { gold = 0.60 }
+
+	stack = 100
+	ai_quality = { value = 100 }
+}

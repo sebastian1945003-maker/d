@@ -1,0 +1,475 @@
+namespace = demon_t1_event
+
+# 1001: El Banquete de las Mil Lenguas
+demon_t1_event.1001 = {
+	type = character_event
+	title = demon_t1_event.1001.t
+	desc = demon_t1_event.1001.desc
+	theme = dread
+	trigger = { any_prisoner = { count >= 1 } }
+	immediate = { random_prisoner = { save_scope_as = cautivo_t1_01 } }
+	left_portrait = { character = root animation = schadenfreude outfit_tags = { no_clothes } }
+	right_portrait = { character = scope:cautivo_t1_01 animation = terror }
+	option = {
+		name = demon_t1_event.1001.a
+		add_trait = cannibal
+		add_piety = 350
+		add_stress = -50
+		scope:cautivo_t1_01 = { death = { death_reason = death_eaten killer = root } }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1001.b
+		every_prisoner = {
+			limit = { NOT = { has_trait = angel } }
+			death = { death_reason = death_sacrificed killer = root }
+		}
+		add_dread = 30
+		add_piety = 500
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1002: El Festín del Prisionero Real
+demon_t1_event.1002 = {
+	type = character_event
+	title = demon_t1_event.1002.t
+	desc = demon_t1_event.1002.desc
+	theme = dread
+	trigger = { any_prisoner = { highest_held_title_tier >= tier_kingdom } }
+	immediate = { random_prisoner = { limit = { highest_held_title_tier >= tier_kingdom } save_scope_as = rey_cautivo } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:rey_cautivo animation = terror }
+	option = {
+		name = demon_t1_event.1002.a
+		add_piety = 1000
+		add_dread = 50
+		scope:rey_cautivo = { death = { death_reason = death_eaten killer = root } }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1002.b
+		scope:rey_cautivo = { add_trait = one_eyed add_trait = disfigured }
+		add_piety = 500
+		add_dread = 30
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1003: El Diezmo de Carne del Vasallo
+demon_t1_event.1003 = {
+	type = character_event
+	title = demon_t1_event.1003.t
+	desc = demon_t1_event.1003.desc
+	theme = dread
+	trigger = { any_vassal = { is_adult = yes } }
+	immediate = { random_vassal = { limit = { is_adult = yes } save_scope_as = vasallo_ofrenda } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:vasallo_ofrenda animation = fear }
+	option = {
+		name = demon_t1_event.1003.a
+		add_trait = cannibal
+		add_piety = 200
+		scope:vasallo_ofrenda = { add_trait = cannibal add_opinion = { target = root modifier = love_opinion opinion = 40 } }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1003.b
+		add_gold = 300
+		add_hook = { type = loyalty_hook target = scope:vasallo_ofrenda }
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1004: La Cosecha de las Cenizas
+demon_t1_event.1004 = {
+	type = character_event
+	title = demon_t1_event.1004.t
+	desc = demon_t1_event.1004.desc
+	theme = martial
+	trigger = { is_landed = yes }
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t1_event.1004.a
+		add_piety = 600
+		add_dread = 25
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1004.b
+		while = {
+			count = 4
+			create_character = {
+				employer = root
+				age = { 20 45 }
+				culture = root.culture
+				faith = faith:catholic
+				random_traits = yes
+				save_scope_as = erudito_esclavo
+			}
+			scope:erudito_esclavo = { imprison = { target = root type = dungeon } }
+		}
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1005: La Orgía del Solsticio Desnudo
+demon_t1_event.1005 = {
+	type = character_event
+	title = demon_t1_event.1005.t
+	desc = demon_t1_event.1005.desc
+	theme = seduce
+	left_portrait = { character = root animation = ecstasy outfit_tags = { no_clothes } }
+	option = {
+		name = demon_t1_event.1005.a
+		add_stress = -50
+		random_courtier = {
+			limit = { is_adult = yes is_imprisoned = no NOT = { this = root } }
+			set_relation_lover = root
+			had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = 35 }
+		}
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1005.b
+		add_piety = 300
+		add_diplomacy_skill = 2
+	}
+}
+
+# 1006: La Boda Carmesí (Matrimonio Divino)
+demon_t1_event.1006 = {
+	type = character_event
+	title = demon_t1_event.1006.t
+	desc = demon_t1_event.1006.desc
+	theme = family
+	trigger = { any_close_family_member = { is_adult = yes is_imprisoned = no } }
+	immediate = { random_close_family_member = { limit = { is_adult = yes is_imprisoned = no } save_scope_as = familiar_boda } }
+	left_portrait = { character = root animation = love outfit_tags = { no_clothes } }
+	right_portrait = { character = scope:familiar_boda animation = love outfit_tags = { no_clothes } }
+	option = {
+		name = demon_t1_event.1006.a
+		add_piety = 500
+		add_trait = incestuous
+		scope:familiar_boda = { add_trait = incestuous }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1006.b
+		add_piety = 500
+		had_sex_with_effect = { CHARACTER = scope:familiar_boda PREGNANCY_CHANCE = 50 }
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1007: La Tentación del Profano Vestido
+demon_t1_event.1007 = {
+	type = character_event
+	title = demon_t1_event.1007.t
+	desc = demon_t1_event.1007.desc
+	theme = seduce
+	trigger = { any_courtier = { is_adult = yes NOT = { faith = faith:demon_faith } NOT = { has_trait = angel } } }
+	immediate = { random_courtier = { limit = { is_adult = yes NOT = { faith = faith:demon_faith } NOT = { has_trait = angel } } save_scope_as = profano_vestido } }
+	left_portrait = { character = root animation = schadenfreude outfit_tags = { no_clothes } }
+	right_portrait = { character = scope:profano_vestido animation = fear }
+	option = {
+		name = demon_t1_event.1007.a
+		scope:profano_vestido = {
+			set_character_faith = faith:demon_faith
+			set_relation_lover = root
+		}
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1007.b
+		scope:profano_vestido = { add_trait = flagellant }
+		add_piety = 150
+		add_dread = 15
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1008: El Vástago de la Sangre Pura
+demon_t1_event.1008 = {
+	type = character_event
+	title = demon_t1_event.1008.t
+	desc = demon_t1_event.1008.desc
+	theme = family
+	trigger = { any_child = { is_alive = yes } }
+	immediate = { random_child = { limit = { is_alive = yes } save_scope_as = hijo_sangre_pura } }
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:hijo_sangre_pura animation = idle }
+	option = {
+		name = demon_t1_event.1008.a
+		scope:hijo_sangre_pura = { add_trait = pure_blooded add_martial_skill = 2 }
+		add_piety = 200
+	}
+	option = {
+		name = demon_t1_event.1008.b
+		scope:hijo_sangre_pura = { add_prowess_skill = 3 }
+		add_piety = 200
+	}
+}
+
+# 1009: El Primer Corte del Neófito
+demon_t1_event.1009 = {
+	type = character_event
+	title = demon_t1_event.1009.t
+	desc = demon_t1_event.1009.desc
+	theme = dread
+	trigger = { any_child = { age >= 10 age <= 16 } }
+	immediate = { random_child = { limit = { age >= 10 age <= 16 } save_scope_as = neofito_corte } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:neofito_corte animation = worry }
+	option = {
+		name = demon_t1_event.1009.a
+		scope:neofito_corte = { remove_trait = compassionate add_trait = sadistic }
+		add_piety = 100
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1009.b
+		scope:neofito_corte = { add_trait = flagellant add_trait = scarred add_prowess_skill = 2 }
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1010: La Prueba del Hierro Candente
+demon_t1_event.1010 = {
+	type = character_event
+	title = demon_t1_event.1010.t
+	desc = demon_t1_event.1010.desc
+	theme = martial
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t1_event.1010.a
+		add_prowess_skill = 4
+		add_piety = 300
+	}
+	option = {
+		name = demon_t1_event.1010.b
+		every_knight = { add_prowess_skill = 2 }
+		add_piety = 200
+	}
+}
+
+# 1011: La Sinfonía de los Gritos
+demon_t1_event.1011 = {
+	type = character_event
+	title = demon_t1_event.1011.t
+	desc = demon_t1_event.1011.desc
+	theme = prison
+	trigger = { any_prisoner = { count >= 2 } }
+	left_portrait = { character = root animation = schadenfreude }
+	option = {
+		name = demon_t1_event.1011.a
+		add_stress = -40
+		random_vassal = { limit = { NOT = { has_trait = angel } } root = { add_hook = { type = loyalty_hook target = prev } } }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1011.b
+		add_piety = 250
+		add_intrigue_skill = 2
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1012: El Éxtasis del Mártir Oscuro
+demon_t1_event.1012 = {
+	type = character_event
+	title = demon_t1_event.1012.t
+	desc = demon_t1_event.1012.desc
+	theme = dread
+	left_portrait = { character = root animation = schadenfreude }
+	option = {
+		name = demon_t1_event.1012.a
+		add_stress = -60
+		add_piety = 300
+		add_dread = 15
+	}
+	option = {
+		name = demon_t1_event.1012.b
+		add_piety = 300
+		add_dread = 20
+	}
+}
+
+# 1013: La Llamada de la Cacería Roja
+demon_t1_event.1013 = {
+	type = character_event
+	title = demon_t1_event.1013.t
+	desc = demon_t1_event.1013.desc
+	theme = martial
+	trigger = { is_landed = yes is_at_war = no }
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t1_event.1013.a
+		spawn_army = {
+			name = "Horda de la Cacería Roja"
+			levies = 3000
+			location = root.capital_province
+			inheritable = no
+		}
+	}
+	option = {
+		name = demon_t1_event.1013.b
+		random_courtier = {
+			limit = { NOT = { this = root } NOT = { has_trait = angel } }
+			death = { death_reason = death_sacrificed killer = root }
+		}
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1014: Juicio en el Foso de los Infieles
+demon_t1_event.1014 = {
+	type = character_event
+	title = demon_t1_event.1014.t
+	desc = demon_t1_event.1014.desc
+	theme = martial
+	trigger = { any_prisoner = { NOT = { faith = faith:demon_faith } } }
+	immediate = { random_prisoner = { limit = { NOT = { faith = faith:demon_faith } } save_scope_as = infiel_foso } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:infiel_foso animation = fear }
+	option = {
+		name = demon_t1_event.1014.a
+		scope:infiel_foso = { death = { death_reason = death_duel killer = root } }
+		add_piety = 400
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1014.b
+		scope:infiel_foso = { death = { death_reason = death_duel killer = root } }
+		add_piety_level = 1
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 1015: La Conversión por la Espada y el Fuego
+demon_t1_event.1015 = {
+	type = character_event
+	title = demon_t1_event.1015.t
+	desc = demon_t1_event.1015.desc
+	theme = faith
+	trigger = { is_landed = yes }
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t1_event.1015.a
+		add_gold = 500
+		add_piety = 750
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1015.b
+		capital_county = { set_county_faith = faith:demon_faith }
+		add_piety = 400
+	}
+}
+
+# 1016: El Juramento de los Berserkers Desnudos
+demon_t1_event.1016 = {
+	type = character_event
+	title = demon_t1_event.1016.t
+	desc = demon_t1_event.1016.desc
+	theme = martial
+	left_portrait = { character = root animation = rage outfit_tags = { no_clothes } }
+	option = {
+		name = demon_t1_event.1016.a
+		add_martial_skill = 3
+		add_prowess_skill = 3
+	}
+	option = {
+		name = demon_t1_event.1016.b
+		add_piety = 200
+		add_dread = 20
+	}
+}
+
+# 1017: La Comunión de los Espíritus Hambrientos
+demon_t1_event.1017 = {
+	type = character_event
+	title = demon_t1_event.1017.t
+	desc = demon_t1_event.1017.desc
+	theme = faith
+	left_portrait = { character = root animation = madness }
+	option = {
+		name = demon_t1_event.1017.a
+		add_trait = possessed_1
+		add_intrigue_skill = 4
+		add_martial_skill = 4
+		add_stress = -200
+	}
+	option = {
+		name = demon_t1_event.1017.b
+		add_trait = lifestyle_mystic
+		add_piety = 500
+	}
+}
+
+# 1018: Visiones del Abismo Profundo
+demon_t1_event.1018 = {
+	type = character_event
+	title = demon_t1_event.1018.t
+	desc = demon_t1_event.1018.desc
+	theme = learning
+	left_portrait = { character = root animation = thinking }
+	option = {
+		name = demon_t1_event.1018.a
+		add_intrigue_perk_points = 2
+	}
+	option = {
+		name = demon_t1_event.1018.b
+		every_vassal = {
+			limit = { NOT = { has_trait = angel } }
+			root = { add_hook = { type = loyalty_hook target = prev } }
+		}
+	}
+}
+
+# 1019: El Pacto de la Segunda Piel
+demon_t1_event.1019 = {
+	type = character_event
+	title = demon_t1_event.1019.t
+	desc = demon_t1_event.1019.desc
+	theme = dread
+	trigger = { any_child = { is_alive = yes NOT = { has_trait = angel } } }
+	immediate = { random_child = { limit = { is_alive = yes NOT = { has_trait = angel } } save_scope_as = hijo_sacrificio } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:hijo_sacrificio animation = fear }
+	option = {
+		name = demon_t1_event.1019.a
+		scope:hijo_sacrificio = { death = { death_reason = death_sacrificed killer = root } }
+		add_trait = kinslayer_3
+		add_piety = 500
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t1_event.1019.b
+		add_piety = 1000
+		add_learning_skill = 3
+	}
+}
+
+# 1020: El Susurro de la Hoja Ceremonial (Suicidio Ritual)
+demon_t1_event.1020 = {
+	type = character_event
+	title = demon_t1_event.1020.t
+	desc = demon_t1_event.1020.desc
+	theme = faith
+	trigger = { age >= 60 NOT = { has_trait = demon } }
+	left_portrait = { character = root animation = grief }
+	option = {
+		name = demon_t1_event.1020.a
+		if = {
+			limit = { exists = player_heir }
+			player_heir = { add_piety = 1000 add_prestige = 500 }
+		}
+		death = { death_reason = death_suicide }
+	}
+	option = {
+		name = demon_t1_event.1020.b
+		add_piety = -300
+	}
+}
+

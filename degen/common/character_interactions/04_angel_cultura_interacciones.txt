@@ -1,0 +1,39 @@
+# Interacción cultural (Brilliant Balance): Mediar Reconciliación
+angel_mediar_reconciliacion_interaction = {
+	category = interaction_category_diplomacy
+	icon = icon_diplomacy
+
+	is_shown = {
+		scope:actor = {
+			culture = culture:angel_culture
+		}
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_vassal_or_below_of = scope:actor
+			is_at_war = yes
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			every_character_war = {
+				limit = {
+					primary_attacker = { is_vassal_or_below_of = scope:actor }
+					primary_defender = { is_vassal_or_below_of = scope:actor }
+				}
+				end_war = white_peace
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = love_opinion
+				opinion = 20
+			}
+		}
+		scope:actor = {
+			add_piety = 100
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}

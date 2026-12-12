@@ -1,0 +1,47 @@
+# ==============================================================================
+# PILARES DE LA CULTURA ANGEL (Ethos Armonía, Herencia Celestial, Lengua Celestial)
+# ==============================================================================
+
+ethos_armonia = {
+	type = ethos
+	is_shown = { always = yes }
+	can_pick = { always = yes }
+
+	character_modifier = {
+		monthly_diplomacy_lifestyle_xp_gain_mult = 1.0
+		monthly_martial_lifestyle_xp_gain_mult = 1.0
+		monthly_stewardship_lifestyle_xp_gain_mult = 1.0
+		monthly_learning_lifestyle_xp_gain_mult = 1.0
+		prowess = 5
+		stress_gain_mult = -0.50
+		same_culture_opinion = 500
+		different_culture_opinion = 25
+		epidemic_resistance = 100
+		health = 3.0
+		inbreeding_chance = -100
+		owned_personal_scheme_success_chance_add = 50
+		personal_scheme_power_add = 50
+		ai_honor = 100
+		ai_compassion = 100
+		ai_zeal = 75
+	}
+
+	ai_will_do = { value = 0 }
+}
+
+heritage_celestial_light = {
+	type = heritage
+}
+
+language_celestial = {
+	type = language
+	is_shown = { always = yes }
+	can_pick = { always = yes }
+
+	character_modifier = {
+		learning = 1
+		learn_language_scheme_power_mult = 0.10
+	}
+
+	ai_will_do = { value = 0 }
+}

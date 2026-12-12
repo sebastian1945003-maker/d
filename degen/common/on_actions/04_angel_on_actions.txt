@@ -1,0 +1,284 @@
+# ==============================================================================
+# PULSO MENSUAL DEL ÁNGEL Y HUMAN ANGEL
+# ==============================================================================
+on_monthly_pulse_character = {
+	on_actions = {
+		angel_monthly_purity_pulse
+		absolute_loyal_faction_block
+	}
+}
+
+angel_monthly_purity_pulse = {
+	trigger = {
+		is_alive = yes
+		OR = {
+			has_trait = angel
+			has_trait = human_angel
+		}
+	}
+	effect = {
+		angel_mantener_pureza_effect = yes
+
+		# Opinión general y de atracción +100 todos los meses para el Ángel
+		if = {
+			limit = { has_trait = angel }
+			add_character_modifier = {
+				modifier = angel_aura_celestial_mensual_modifier
+			}
+		}
+
+		# Congela la edad de 'human_angel' + Impulso de matrimonio, concubinas e hijos
+		if = {
+			limit = { has_trait = human_angel }
+			if = {
+				limit = { NOT = { has_variable = human_angel_edad_fija } }
+				set_variable = {
+					name = human_angel_edad_fija
+					value = age
+				}
+			}
+			else_if = {
+				limit = { age > var:human_angel_edad_fija }
+				change_age = -1
+			}
+
+			# Si es adulto y soltero, busca pareja para casarse y procrear
+			if = {
+				limit = {
+					is_adult = yes
+					is_married = no
+					any_courtier = {
+						is_adult = yes
+						is_married = no
+						is_imprisoned = no
+						NOT = { this = root }
+						NOT = { has_trait = demon }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						is_married = no
+						is_imprisoned = no
+						NOT = { this = root }
+						NOT = { has_trait = demon }
+					}
+					save_scope_as = pareja_human_angel
+				}
+				if = {
+					limit = { exists = scope:pareja_human_angel }
+					marry = scope:pareja_human_angel
+					set_relation_soulmate = scope:pareja_human_angel
+					had_sex_with_effect = {
+						CHARACTER = scope:pareja_human_angel
+						PREGNANCY_CHANCE = 75
+					}
+				}
+			}
+
+			# Si ya está casado, toma concubinas disponibles y procrea con ellas
+			if = {
+				limit = {
+					is_adult = yes
+					is_married = yes
+					any_concubine = { count < 3 }
+					any_courtier = {
+						is_adult = yes
+						is_married = no
+						is_concubine = no
+						is_imprisoned = no
+						NOT = { this = root }
+						NOT = { has_trait = demon }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						is_married = no
+						is_concubine = no
+						is_imprisoned = no
+						NOT = { this = root }
+						NOT = { has_trait = demon }
+					}
+					save_scope_as = concubina_human_angel
+				}
+				if = {
+					limit = { exists = scope:concubina_human_angel }
+					make_concubine = scope:concubina_human_angel
+					had_sex_with_effect = {
+						CHARACTER = scope:concubina_human_angel
+						PREGNANCY_CHANCE = 75
+					}
+				}
+			}
+		}
+	}
+}
+
+# Impide que personajes con 'absolute_loyal' permanezcan en facciones contra un Ángel
+absolute_loyal_faction_block = {
+	trigger = {
+		is_alive = yes
+		has_trait = absolute_loyal
+		is_a_faction_member = yes
+		exists = liege
+		liege = { has_trait = angel }
+	}
+	effect = {
+		leave_faction = joined_faction
+	}
+}
+
+# ==============================================================================
+# BLOQUEO DE CRISIS DE ESTRÉS NORMALES PARA EL ÁNGEL (Niveles 1, 2 y 3)
+# ==============================================================================
+on_stress_level_changed = {
+	on_actions = {
+		angel_override_stress_crisis
+	}
+}
+
+angel_override_stress_crisis = {
+	trigger = {
+		has_trait = angel
+		is_alive = yes
+	}
+	effect = {
+		angel_mantener_pureza_effect = yes
+		if = {
+			limit = {
+				stress >= 100
+				NOT = { has_character_flag = angel_crisis_activa }
+			}
+			add_character_flag = {
+				flag = angel_crisis_activa
+				days = 15
+			}
+			if = {
+				limit = { stress_level >= 3 }
+				trigger_event = angel_mod_event.0003
+			}
+			else_if = {
+				limit = { stress_level = 2 }
+				trigger_event = angel_mod_event.0002
+			}
+			else = {
+				trigger_event = angel_mod_event.0001
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# DESCENDENCIA DE 'HUMAN ANGEL' (Gemelos garantizados a los 16 años)
+# ==============================================================================
+on_birth_child = {
+	on_actions = {
+		human_angel_on_birth
+	}
+}
+
+human_angel_on_birth = {
+	trigger = {
+		NOT = { has_character_flag = human_angel_procesado }
+		OR = {
+			scope:mother = { has_trait = human_angel }
+			AND = {
+				exists = scope:real_father
+				scope:real_father = { has_trait = human_angel }
+			}
+		}
+	}
+	effect = {
+		add_character_flag = human_angel_procesado
+		add_trait = human_angel
+		add_trait = absolute_loyal
+		remove_trait = inbred
+		change_age = 16
+
+		if = {
+			limit = { NOT = { has_trait = twin } }
+			add_trait = twin
+			if = {
+				limit = { exists = root.employer }
+				root.employer = { save_scope_as = corte_gemelo }
+			}
+			else = {
+				scope:mother = { save_scope_as = corte_gemelo }
+			}
+
+			create_character = {
+				employer = scope:corte_gemelo
+				mother = scope:mother
+				father = scope:real_father
+				real_father = scope:real_father
+				genetic_mother = scope:mother
+				genetic_father = scope:real_father
+				age = 16
+				culture = root.culture
+				faith = root.faith
+				random_traits = yes
+				save_scope_as = gemelo_angelical
+			}
+			scope:gemelo_angelical = {
+				add_character_flag = human_angel_procesado
+				add_trait = twin
+				add_trait = human_angel
+				add_trait = absolute_loyal
+				remove_trait = inbred
+				if = {
+					limit = { exists = root.house }
+					set_house = root.house
+				}
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# PENALIZACIÓN DE ESTRÉS (+50) SI EL ÁNGEL COMETE ACTOS MALVADOS
+# ==============================================================================
+on_character_executed = {
+	effect = {
+		if = {
+			limit = { exists = scope:executioner scope:executioner = { has_trait = angel } }
+			scope:executioner = { angel_acto_malvado_penalizacion = yes }
+		}
+	}
+}
+
+on_prisoner_tortured = {
+	effect = {
+		if = {
+			limit = { exists = scope:torturer scope:torturer = { has_trait = angel } }
+			scope:torturer = { angel_acto_malvado_penalizacion = yes }
+		}
+	}
+}
+
+on_character_imprisoned = {
+	effect = {
+		if = {
+			limit = { exists = scope:imprisoner scope:imprisoner = { has_trait = angel } }
+			scope:imprisoner = { angel_acto_malvado_penalizacion = yes }
+		}
+	}
+}
+
+on_death = {
+	effect = {
+		if = {
+			limit = { exists = scope:killer scope:killer = { has_trait = angel NOT = { this = root } } }
+			scope:killer = { angel_acto_malvado_penalizacion = yes }
+		}
+	}
+}
+
+on_raid_action_completed = {
+	effect = {
+		if = {
+			limit = { exists = scope:raider scope:raider = { has_trait = angel } }
+			scope:raider = { angel_acto_malvado_penalizacion = yes }
+		}
+	}
+}

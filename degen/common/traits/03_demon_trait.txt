@@ -1,0 +1,128 @@
+# ==============================================================================
+# RASGO 1: DEMON (Entidad inmortal y malévola)
+# ==============================================================================
+demon = {
+	icon = "gfx/interface/icons/traits/possessed.dds"
+
+	ruler_designer_cost = 100
+	random_creation = 0
+	immortal = yes
+
+	# Inmunidad total a enfermedades y daño físico
+	health = 10.0
+	disease_outbreak_chance = -100
+	negate_health_penalty_add = 10.0
+
+	# Atributos sobrenaturales y rechazo absoluto de los mortales
+	intrigue = 15
+	dread_baseline_add = 100
+	dread_gain_mult = 2.0
+	general_opinion = -200
+	attraction_opinion = -200
+
+	opposites = {
+		angel
+		ill
+		pneumonic
+		great_pox
+		lovers_pox
+		leper
+		consumption
+		typhus
+		smallpox
+		bubonic_plague
+		measles
+		bloody_flux
+		ergotism
+		cancer
+		gout_ridden
+		infirm
+		incapable
+		maimed
+		wounded_1
+		wounded_2
+		wounded_3
+		feeble
+		imbecile
+		ugly
+		hideous
+		spindly
+		wheezing
+		bleeder
+		inbred
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_demon_desc
+			}
+			desc = trait_demon_character_desc
+		}
+	}
+}
+
+# ==============================================================================
+# RASGO 2: ABSOLUTE DEMLOYAL (Lealtad absoluta al Demon, cero facciones rebeldes)
+# ==============================================================================
+absolute_demloyal = {
+	icon = "gfx/interface/icons/traits/loyal.dds"
+
+	random_creation = 0
+	liege_opinion = 200
+	ai_honor = -200
+	ai_greed = -200
+	ai_boldness = -50
+
+	opposites = {
+		absolute_loyal
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_absolute_demloyal_desc
+			}
+			desc = trait_absolute_demloyal_character_desc
+		}
+	}
+}
+
+# ==============================================================================
+# RASGO 3: HUMAN DEMON (Clon/Descendiente inmortal, fertilidad extrema, gemelos)
+# ==============================================================================
+human_demon = {
+	icon = "gfx/interface/icons/traits/pure_blooded.dds"
+
+	random_creation = 0
+	immortal = yes
+	health = 8.0
+	disease_outbreak_chance = -100
+	negate_health_penalty_add = 8.0
+	inbreeding_chance = -100
+	fertility = 5.0
+	twin_opinion = 50
+	dread_baseline_add = 50
+
+	inherit_chance = 100
+	both_parent_has_trait_inherit_chance = 100
+
+	opposites = {
+		angel
+		human_angel
+		inbred
+		infertile
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_human_demon_desc
+			}
+			desc = trait_human_demon_character_desc
+		}
+	}
+}

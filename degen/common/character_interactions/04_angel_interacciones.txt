@@ -1,0 +1,132 @@
+# ==============================================================================
+# PODERES ACTIVOS DEL ÁNGEL (Interacciones Directas)
+# ==============================================================================
+
+# 1. Anzuelo Fuerte Permanente gratuito (Cero cooldown)
+angel_anzuelo_permanente_interaction = {
+	category = interaction_category_friendly
+	icon = icon_hook_strong
+
+	is_shown = {
+		scope:actor = { has_trait = angel }
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_alive = yes
+			NOT = { has_trait = demon }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:recipient
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}
+
+# 2. Renuncia Sagrada: El NPC entrega sus títulos/tierras, gana +100 skills (0 Intriga), Monje y Absolute Loyal
+angel_recibir_titulos_interaction = {
+	category = interaction_category_friendly
+	icon = icon_title
+
+	is_shown = {
+		scope:actor = { has_trait = angel }
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			NOT = { has_trait = demon }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = angel_donante_titulo }
+		scope:actor = {
+			trigger_event = angel_mod_event.0010
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}
+
+# 3. OBLITERATE: Elimina definitivamente a un personaje con el rasgo 'demon'
+angel_obliterate_demon_interaction = {
+	category = interaction_category_hostile
+	icon = icon_piety
+
+	is_shown = {
+		scope:actor = { has_trait = angel }
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_alive = yes
+			has_trait = demon
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = demon_objetivo_obliterate }
+		scope:actor = {
+			trigger_event = angel_mod_event.0011
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}
+
+# 4. Revivir personas muertas y rejuvenecerlas a 16 años con 'Absolute Loyal'
+angel_revivir_muerto_interaction = {
+	category = interaction_category_friendly
+	icon = health_positive
+
+	is_shown = {
+		scope:actor = { has_trait = angel }
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_alive = no
+			NOT = { has_trait = demon }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = difunto_a_revivir }
+		scope:actor = {
+			trigger_event = angel_mod_event.0012
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}
+
+# 5. Encuentro Celestial (Sin embarazo + Bendición extrema + Clon de 16 años Human Angel hijo tuyo)
+angel_encuentro_celestial_interaction = {
+	category = interaction_category_friendly
+	icon = icon_scheme_seduce
+
+	is_shown = {
+		scope:actor = { has_trait = angel }
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			NOT = { has_trait = demon }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = angel_pareja_celestial }
+		scope:actor = {
+			trigger_event = angel_mod_event.0013
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}

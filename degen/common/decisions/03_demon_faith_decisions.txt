@@ -1,0 +1,48 @@
+# ==============================================================================
+# DECISIONES RELIGIOSAS DE 'DEMON_FAITH' (TENETS 1, 2 Y 3)
+# ==============================================================================
+
+# 1. Celebrar Festival Sangriento (Ejecuta prisioneros en masa por Piedad, Prestigio y Temor)
+demon_faith_festival_sangriento_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	desc = demon_faith_festival_sangriento_decision_desc
+	selection_tooltip = demon_faith_festival_sangriento_decision_tooltip
+
+	cooldown = { years = 2 }
+
+	is_shown = {
+		faith = faith:demon_faith
+	}
+
+	is_valid = {
+		any_prisoner = {
+			count >= 1
+			NOT = { has_trait = angel }
+		}
+	}
+
+	effect = {
+		trigger_event = demon_t1_event.1001
+	}
+
+	ai_check_interval = 0
+}
+
+# 2. Festival de los Criminales Glorificados (Tenet 3)
+demon_faith_festival_criminales_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_intrigue.dds"
+	desc = demon_faith_festival_criminales_decision_desc
+	selection_tooltip = demon_faith_festival_criminales_decision_tooltip
+
+	cooldown = { years = 3 }
+
+	is_shown = {
+		faith = faith:demon_faith
+	}
+
+	effect = {
+		trigger_event = demon_t3_event.3005
+	}
+
+	ai_check_interval = 0
+}

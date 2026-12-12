@@ -1,0 +1,48 @@
+# ==============================================================================
+# PRECEPTOS DE LA RELIGIÓN DEMON (Usury Accepted, Alcohol Permitted, Flesh Alone)
+# ==============================================================================
+
+doctrine_usury = {
+	group = "precepts"
+
+	doctrine_usury_accepted = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			monthly_income_mult = 0.10
+			stewardship = 1
+		}
+	}
+}
+
+doctrine_alcohol = {
+	group = "precepts"
+
+	doctrine_alcohol_permitted = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		traits = {
+			virtues = {
+				drunkard = 1
+			}
+		}
+	}
+}
+
+doctrine_dietary = {
+	group = "precepts"
+
+	doctrine_dietary_flesh_alone = {
+		piety_cost = { value = faith_doctrine_cost_low }
+		character_modifier = {
+			prowess = 2
+			health = 0.25
+		}
+		traits = {
+			virtues = {
+				cannibal = 2
+			}
+			sins = {
+				inappetetic = -2
+			}
+		}
+	}
+}

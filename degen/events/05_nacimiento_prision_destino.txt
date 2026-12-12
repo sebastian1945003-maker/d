@@ -1,0 +1,625 @@
+namespace = prisioneros_mod_event
+
+# ==============================================================================
+# EVENTO 0010: DECISIÓN INMEDIATA AL NACER UN BEBÉ DE PRISIÓN
+# ==============================================================================
+prisioneros_mod_event.0010 = {
+	type = character_event
+	title = prisioneros_mod_event.0010.t
+	desc = prisioneros_mod_event.0010.desc
+	theme = intrigue
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:progenitor_prisionero_scope
+		animation = fear
+	}
+	lower_center_portrait = {
+		character = scope:recien_nacido_prision
+	}
+
+	widgets = {
+		widget = {
+			gui = "event_window_widget_name_child"
+			container = "dynamic_birth_name"
+			controller = name_character
+			setup_scope = {
+				scope:recien_nacido_prision = {
+					save_scope_as = name_character_target
+				}
+			}
+		}
+	}
+
+	# OPCIÓN A: Reconocerlo como bastardo con tus apellidos (Riesgo del juego y secreto activo)
+	option = {
+		name = prisioneros_mod_event.0010.a
+		scope:recien_nacido_prision = {
+			add_trait = bastard
+			set_house = root.house
+		}
+	}
+
+	# OPCIÓN B: Quedártelo bajo tu tutela fabricando una coartada (Casos 1-1, 2-1 y 3)
+	option = {
+		name = prisioneros_mod_event.0010.b
+		trigger_event = prisioneros_mod_event.0011
+	}
+
+	# OPCIÓN C: Darlo en adopción a un familiar o conocido del reino (Casos 4, 5 y 6)
+	option = {
+		name = prisioneros_mod_event.0010.c
+		trigger = {
+			OR = {
+				any_close_or_extended_family_member = {
+					is_adult = yes
+					is_imprisoned = no
+					is_alive = yes
+					NOT = { has_relation_rival = root }
+					NOT = { has_relation_nemesis = root }
+				}
+				any_vassal_or_below = {
+					is_adult = yes
+					is_imprisoned = no
+					is_alive = yes
+					NOT = { has_relation_rival = root }
+					NOT = { has_relation_nemesis = root }
+				}
+				any_courtier = {
+					is_adult = yes
+					is_imprisoned = no
+					is_alive = yes
+					NOT = { this = scope:progenitor_prisionero_scope }
+					NOT = { has_relation_rival = root }
+					NOT = { has_relation_nemesis = root }
+				}
+			}
+		}
+		trigger_event = prisioneros_mod_event.0012
+	}
+
+	# OPCIÓN D (Caso 7): Encerrar al niño en las mazmorras ocultas sin riesgo para tu reputación
+	option = {
+		name = prisioneros_mod_event.0010.d
+		scope:recien_nacido_prision = {
+			imprison = {
+				target = root
+				type = dungeon
+			}
+			add_character_flag = prisionero_fantasma_oculto
+			remove_variable = progenitor_prision
+		}
+		random_secret = {
+			limit = {
+				secret_type = secret_prison_child
+				secret_target = scope:recien_nacido_prision
+			}
+			remove_secret = yes
+		}
+		add_dread = 10
+	}
+
+	# OPCIÓN E (Caso 8): Deshacerse del niño y desaparecerlo para siempre
+	option = {
+		name = prisioneros_mod_event.0010.e
+		trigger = {
+			piety >= 100
+		}
+		add_piety = -100
+		if = {
+			limit = {
+				NOR = {
+					has_trait = sadistic
+					has_trait = callous
+				}
+			}
+			add_stress = 35
+		}
+		random_secret = {
+			limit = {
+				secret_type = secret_prison_child
+				secret_target = scope:recien_nacido_prision
+			}
+			remove_secret = yes
+		}
+		scope:recien_nacido_prision = {
+			death = {
+				death_reason = death_disappearance
+				killer = root
+			}
+		}
+		add_dread = 20
+	}
+}
+
+# ==============================================================================
+# EVENTO 0011: TUTELA DEL JUGADOR CON COARTADA (CASOS 1-1, 2-1 Y 3)
+# ==============================================================================
+prisioneros_mod_event.0011 = {
+	type = character_event
+	title = prisioneros_mod_event.0011.t
+	desc = prisioneros_mod_event.0011.desc
+	theme = intrigue
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:recien_nacido_prision
+		animation = newborn
+	}
+
+	# CASO 1-1: Hijo de 2 extraños artificiales -> Prohijado a tu Casa/Dinastía
+	option = {
+		name = prisioneros_mod_event.0011.a
+		duel = {
+			skill = intrigue
+			value = 10
+			# Éxito: La reputación y coartada convencen a todos (Sin perjuicio + Prestigio)
+			60 = {
+				compare_modifier = {
+					value = prestige_level
+					multiplier = 10
+				}
+				desc = prisioneros_mod_event.0011.success
+				hidden_effect = {
+					create_character = {
+						gender = male
+						age = 28
+						culture = root.culture
+						faith = root.faith
+						dynasty = none
+						save_scope_as = padre_ficticio_1
+					}
+					create_character = {
+						gender = female
+						age = 25
+						culture = root.culture
+						faith = root.faith
+						dynasty = none
+						save_scope_as = madre_ficticia_1
+					}
+					scope:recien_nacido_prision = {
+						set_father = scope:padre_ficticio_1
+						set_mother = scope:madre_ficticia_1
+						remove_trait = bastard
+						remove_trait = legitimized_bastard
+						remove_variable = progenitor_prision
+						set_house = root.house
+					}
+					scope:padre_ficticio_1 = { death = { death_reason = death_vanished } }
+					scope:madre_ficticia_1 = { death = { death_reason = death_vanished } }
+					random_secret = {
+						limit = {
+							secret_type = secret_prison_child
+							secret_target = scope:recien_nacido_prision
+						}
+						remove_secret = yes
+					}
+				}
+				add_prestige = 50
+			}
+			# Fallo: Nadie cree la historia y se descubre el secreto
+			40 = {
+				desc = prisioneros_mod_event.0011.failure
+				random_secret = {
+					limit = {
+						secret_type = secret_prison_child
+						secret_target = scope:recien_nacido_prision
+					}
+					expose_secret = root
+				}
+			}
+		}
+	}
+
+	# CASO 2-1: Hijo del prisionero y 1 extraño artificial -> Prohijado a tu Casa/Dinastía
+	option = {
+		name = prisioneros_mod_event.0011.b
+		duel = {
+			skill = diplomacy
+			value = 10
+			60 = {
+				compare_modifier = {
+					value = prestige_level
+					multiplier = 10
+				}
+				desc = prisioneros_mod_event.0011.success
+				hidden_effect = {
+					if = {
+						limit = { scope:progenitor_prisionero_scope = { is_female = yes } }
+						create_character = {
+							gender = male
+							age = 29
+							culture = root.culture
+							faith = root.faith
+							dynasty = none
+							save_scope_as = padre_ficticio_2
+						}
+						scope:recien_nacido_prision = {
+							set_father = scope:padre_ficticio_2
+							set_mother = scope:progenitor_prisionero_scope
+						}
+						scope:padre_ficticio_2 = { death = { death_reason = death_vanished } }
+					}
+					else = {
+						create_character = {
+							gender = female
+							age = 26
+							culture = root.culture
+							faith = root.faith
+							dynasty = none
+							save_scope_as = madre_ficticia_2
+						}
+						scope:recien_nacido_prision = {
+							set_father = scope:progenitor_prisionero_scope
+							set_mother = scope:madre_ficticia_2
+						}
+						scope:madre_ficticia_2 = { death = { death_reason = death_vanished } }
+					}
+					scope:recien_nacido_prision = {
+						remove_trait = bastard
+						remove_trait = legitimized_bastard
+						remove_variable = progenitor_prision
+						set_house = root.house
+					}
+					random_secret = {
+						limit = {
+							secret_type = secret_prison_child
+							secret_target = scope:recien_nacido_prision
+						}
+						remove_secret = yes
+					}
+				}
+				add_piety = 50
+			}
+			40 = {
+				desc = prisioneros_mod_event.0011.failure
+				random_secret = {
+					limit = {
+						secret_type = secret_prison_child
+						secret_target = scope:recien_nacido_prision
+					}
+					expose_secret = root
+				}
+			}
+		}
+	}
+
+	# CASO 3: Expósito sin padres ni apellidos -> Prohijado inmediatamente a tu Casa/Dinastía
+	option = {
+		name = prisioneros_mod_event.0011.c
+		duel = {
+			skill = diplomacy
+			value = 9
+			65 = {
+				compare_modifier = {
+					value = prestige_level
+					multiplier = 10
+				}
+				desc = prisioneros_mod_event.0011.success
+				hidden_effect = {
+					scope:recien_nacido_prision = {
+						set_father = none
+						set_mother = none
+						remove_trait = bastard
+						remove_trait = legitimized_bastard
+						remove_variable = progenitor_prision
+						set_house = root.house
+					}
+					random_secret = {
+						limit = {
+							secret_type = secret_prison_child
+							secret_target = scope:recien_nacido_prision
+						}
+						remove_secret = yes
+					}
+				}
+				add_piety = 75
+			}
+			35 = {
+				desc = prisioneros_mod_event.0011.failure
+				random_secret = {
+					limit = {
+						secret_type = secret_prison_child
+						secret_target = scope:recien_nacido_prision
+					}
+					expose_secret = root
+				}
+			}
+		}
+	}
+
+	# Volver atrás
+	option = {
+		name = prisioneros_mod_event.0011.d
+		trigger_event = prisioneros_mod_event.0010
+	}
+}
+
+# ==============================================================================
+# EVENTO 0012: ADOPCIÓN POR UN FAMILIAR O CONOCIDO DEL REINO (CASOS 4, 5 Y 6)
+# ==============================================================================
+prisioneros_mod_event.0012 = {
+	type = character_event
+	title = prisioneros_mod_event.0012.t
+	desc = prisioneros_mod_event.0012.desc
+	theme = family
+
+	immediate = {
+		# Selecciona al mejor candidato (prioriza familiares amistosos o vasallos/cortesanos con buena opinión)
+		random_close_or_extended_family_member = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				is_alive = yes
+				exists = house
+				NOT = { has_relation_rival = root }
+				NOT = { has_relation_nemesis = root }
+			}
+			save_scope_as = padre_adoptivo_elegido
+		}
+		if = {
+			limit = { NOT = { exists = scope:padre_adoptivo_elegido } }
+			random_vassal_or_below = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					is_alive = yes
+					exists = house
+					NOT = { has_relation_rival = root }
+					NOT = { has_relation_nemesis = root }
+				}
+				save_scope_as = padre_adoptivo_elegido
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:padre_adoptivo_elegido } }
+			random_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					is_alive = yes
+					NOT = { this = scope:progenitor_prisionero_scope }
+					NOT = { has_relation_rival = root }
+					NOT = { has_relation_nemesis = root }
+				}
+				save_scope_as = padre_adoptivo_elegido
+			}
+		}
+	}
+	left_portrait = {
+		character = root
+		animation = diplomacy
+	}
+	right_portrait = {
+		character = scope:padre_adoptivo_elegido
+		animation = thinking
+	}
+	lower_center_portrait = {
+		character = scope:recien_nacido_prision
+	}
+
+	# CASO 4: Adoptado como expósito sin padres ni dinastía -> Adquiere Casa/Dinastía adoptiva
+	option = {
+		name = prisioneros_mod_event.0012.a
+		scope:padre_adoptivo_elegido = {
+			duel = {
+				skill = diplomacy
+				value = 8
+				55 = {
+					opinion_modifier = {
+						who = scope:padre_adoptivo_elegido
+						opinion_target = root
+						multiplier = 0.5
+					}
+					compare_modifier = {
+						who = root
+						value = prestige_level
+						multiplier = 8
+					}
+					desc = prisioneros_mod_event.0012.accept
+					hidden_effect = {
+						scope:recien_nacido_prision = {
+							set_father = none
+							set_mother = none
+							remove_trait = bastard
+							remove_trait = legitimized_bastard
+							remove_variable = progenitor_prision
+							set_employer = scope:padre_adoptivo_elegido
+							if = {
+								limit = { exists = scope:padre_adoptivo_elegido.house }
+								set_house = scope:padre_adoptivo_elegido.house
+							}
+						}
+						root = {
+							random_secret = {
+								limit = {
+									secret_type = secret_prison_child
+									secret_target = scope:recien_nacido_prision
+								}
+								remove_secret = yes
+							}
+						}
+					}
+					root = { add_piety = 50 }
+				}
+				45 = {
+					desc = prisioneros_mod_event.0012.reject
+					root = {
+						add_prestige = -50
+						trigger_event = prisioneros_mod_event.0010
+					}
+				}
+			}
+		}
+	}
+
+	# CASO 5: Adoptado como hijo del prisionero y 1 extraño -> Adquiere Casa/Dinastía adoptiva
+	option = {
+		name = prisioneros_mod_event.0012.b
+		scope:padre_adoptivo_elegido = {
+			duel = {
+				skill = intrigue
+				value = 9
+				50 = {
+					opinion_modifier = {
+						who = scope:padre_adoptivo_elegido
+						opinion_target = root
+						multiplier = 0.5
+					}
+					compare_modifier = {
+						who = root
+						value = prestige_level
+						multiplier = 8
+					}
+					desc = prisioneros_mod_event.0012.accept
+					hidden_effect = {
+						if = {
+							limit = { scope:progenitor_prisionero_scope = { is_female = yes } }
+							create_character = {
+								gender = male
+								age = 28
+								culture = root.culture
+								faith = root.faith
+								dynasty = none
+								save_scope_as = padre_ficticio_5
+							}
+							scope:recien_nacido_prision = {
+								set_father = scope:padre_ficticio_5
+								set_mother = scope:progenitor_prisionero_scope
+							}
+							scope:padre_ficticio_5 = { death = { death_reason = death_vanished } }
+						}
+						else = {
+							create_character = {
+								gender = female
+								age = 25
+								culture = root.culture
+								faith = root.faith
+								dynasty = none
+								save_scope_as = madre_ficticia_5
+							}
+							scope:recien_nacido_prision = {
+								set_father = scope:progenitor_prisionero_scope
+								set_mother = scope:madre_ficticia_5
+							}
+							scope:madre_ficticia_5 = { death = { death_reason = death_vanished } }
+						}
+						scope:recien_nacido_prision = {
+							remove_trait = bastard
+							remove_trait = legitimized_bastard
+							remove_variable = progenitor_prision
+							set_employer = scope:padre_adoptivo_elegido
+							if = {
+								limit = { exists = scope:padre_adoptivo_elegido.house }
+								set_house = scope:padre_adoptivo_elegido.house
+							}
+						}
+						root = {
+							random_secret = {
+								limit = {
+									secret_type = secret_prison_child
+									secret_target = scope:recien_nacido_prision
+								}
+								remove_secret = yes
+							}
+						}
+					}
+					root = { add_prestige = 25 }
+				}
+				50 = {
+					desc = prisioneros_mod_event.0012.reject
+					root = {
+						add_prestige = -50
+						trigger_event = prisioneros_mod_event.0010
+					}
+				}
+			}
+		}
+	}
+
+	# CASO 6: Adoptado como hijo de 2 extraños artificiales -> Adquiere Casa/Dinastía adoptiva
+	option = {
+		name = prisioneros_mod_event.0012.c
+		scope:padre_adoptivo_elegido = {
+			duel = {
+				skill = intrigue
+				value = 9
+				55 = {
+					opinion_modifier = {
+						who = scope:padre_adoptivo_elegido
+						opinion_target = root
+						multiplier = 0.5
+					}
+					compare_modifier = {
+						who = root
+						value = prestige_level
+						multiplier = 8
+					}
+					desc = prisioneros_mod_event.0012.accept
+					hidden_effect = {
+						create_character = {
+							gender = male
+							age = 30
+							culture = root.culture
+							faith = root.faith
+							dynasty = none
+							save_scope_as = padre_ficticio_6
+						}
+						create_character = {
+							gender = female
+							age = 27
+							culture = root.culture
+							faith = root.faith
+							dynasty = none
+							save_scope_as = madre_ficticia_6
+						}
+						scope:recien_nacido_prision = {
+							set_father = scope:padre_ficticio_6
+							set_mother = scope:madre_ficticia_6
+							remove_trait = bastard
+							remove_trait = legitimized_bastard
+							remove_variable = progenitor_prision
+							set_employer = scope:padre_adoptivo_elegido
+							if = {
+								limit = { exists = scope:padre_adoptivo_elegido.house }
+								set_house = scope:padre_adoptivo_elegido.house
+							}
+						}
+						scope:padre_ficticio_6 = { death = { death_reason = death_vanished } }
+						scope:madre_ficticia_6 = { death = { death_reason = death_vanished } }
+						root = {
+							random_secret = {
+								limit = {
+									secret_type = secret_prison_child
+									secret_target = scope:recien_nacido_prision
+								}
+								remove_secret = yes
+							}
+						}
+					}
+					root = { add_prestige = 25 }
+				}
+				45 = {
+					desc = prisioneros_mod_event.0012.reject
+					root = {
+						add_prestige = -50
+						trigger_event = prisioneros_mod_event.0010
+					}
+				}
+			}
+		}
+	}
+
+	# Volver atrás
+	option = {
+		name = prisioneros_mod_event.0012.d
+		trigger_event = prisioneros_mod_event.0010
+	}
+}
+

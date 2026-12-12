@@ -1,0 +1,146 @@
+# ==============================================================================
+# MECÁNICAS, MODIFICADORES Y EVENTOS AUTOMÁTICOS DE LA CULTURA 'DEMON'
+# ==============================================================================
+
+on_yearly_pulse_character = {
+	on_actions = {
+		demon_culture_yearly_modifiers
+	}
+}
+
+demon_culture_yearly_modifiers = {
+	trigger = {
+		culture = culture:demon_culture
+		is_alive = yes
+	}
+	effect = {
+		if = {
+			limit = { any_relation = { type = lover is_alive = yes } }
+			add_character_modifier = {
+				modifier = trofeo_de_alcoba_daemon
+				years = 2
+			}
+		}
+
+		if = {
+			limit = { dread >= 70 }
+			add_character_modifier = {
+				modifier = mano_de_hierro_daemon
+				years = 2
+			}
+			every_vassal = {
+				limit = {
+					is_alive = yes
+					NOT = { has_trait = angel }
+				}
+				add_character_modifier = {
+					modifier = sometido_por_terror_daemon
+					years = 2
+				}
+			}
+			every_directly_owned_province = {
+				county = {
+					add_county_modifier = {
+						modifier = sombra_de_terror_regional
+						years = 2
+					}
+				}
+			}
+		}
+
+		# Dispara uno de los 7 eventos culturales de Demon (40% probabilidad anual)
+		if = {
+			limit = { is_adult = yes is_imprisoned = no }
+			random_list = {
+				60 = { }
+				40 = {
+					random_list = {
+						15 = { trigger_event = demon_culture_event.0001 }
+						15 = { trigger_event = demon_culture_event.0002 }
+						15 = { trigger_event = demon_culture_event.0003 }
+						15 = { trigger_event = demon_culture_event.0004 }
+						15 = { trigger_event = demon_culture_event.0005 }
+						15 = { trigger_event = demon_culture_event.0006 }
+						10 = { trigger_event = demon_culture_event.0007 }
+					}
+				}
+			}
+		}
+	}
+}
+
+on_birth_child = {
+	on_actions = {
+		demon_culture_sangre_pasional_on_birth
+	}
+}
+
+demon_culture_sangre_pasional_on_birth = {
+	trigger = {
+		culture = culture:demon_culture
+		OR = {
+			has_trait = bastard
+			has_trait = legitimized_bastard
+			scope:mother = { is_married = no }
+		}
+	}
+	effect = {
+		add_character_modifier = {
+			modifier = sangre_pasional
+		}
+	}
+}
+
+on_scheme_completed = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:owner
+				scope:owner = { culture = culture:demon_culture }
+			}
+			scope:owner = {
+				add_character_modifier = {
+					modifier = conquistador_sin_fronteras
+					years = 5
+				}
+				add_character_modifier = {
+					modifier = maestro_de_la_traicion_global
+					years = 10
+				}
+				add_stress = -35
+				add_prestige = 200
+				add_dread = 10
+			}
+		}
+	}
+}
+
+on_character_executed = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:executioner
+				scope:executioner = { culture = culture:demon_culture }
+			}
+			scope:executioner = {
+				add_prestige = 100
+				add_stress = -25
+			}
+		}
+	}
+}
+
+on_prisoner_tortured = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:torturer
+				scope:torturer = { culture = culture:demon_culture }
+			}
+			scope:torturer = {
+				add_prestige = 100
+				add_stress = -25
+			}
+		}
+	}
+}

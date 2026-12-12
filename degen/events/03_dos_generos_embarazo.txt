@@ -1,0 +1,163 @@
+namespace = prisioneros_mod_event
+
+# Etapa 1 (60 días): El embarazo se vuelve visible
+prisioneros_mod_event.0003 = {
+	hidden = yes
+	trigger = {
+		is_alive = yes
+		has_variable = dg_embarazo_activo
+	}
+	immediate = {
+		add_trait = pregnant
+		trigger_event = {
+			id = prisioneros_mod_event.0004
+			days = 210
+		}
+	}
+}
+
+# Etapa 2 (270 días totales): Parto y nacimiento del bebé (Jugador y NPCs)
+prisioneros_mod_event.0004 = {
+	hidden = yes
+	trigger = {
+		is_alive = yes
+		has_variable = dg_embarazo_activo
+	}
+
+	immediate = {
+		remove_trait = pregnant
+		remove_variable = dg_embarazo_activo
+
+		# CASO A: Quien da a luz es el gobernante en prisión
+		if = {
+			limit = { has_variable = dg_embarazo_prision }
+			var:dg_otro_progenitor = {
+				save_scope_as = progenitor_prisionero_scope
+				remove_variable = abusador_en_prision
+			}
+			create_character = {
+				employer = root
+				father = root
+				real_father = root
+				genetic_father = root
+				mother = scope:progenitor_prisionero_scope
+				genetic_mother = scope:progenitor_prisionero_scope
+				age = 0
+				dynasty_house = root.house
+				culture = root.culture
+				faith = root.faith
+				random_traits = yes
+				save_scope_as = recien_nacido_prision
+			}
+			scope:recien_nacido_prision = {
+				set_variable = {
+					name = progenitor_prision
+					value = scope:progenitor_prisionero_scope
+				}
+			}
+			add_secret = {
+				type = secret_prison_child
+				target = scope:recien_nacido_prision
+			}
+			remove_variable = dg_embarazo_prision
+			trigger_event = prisioneros_mod_event.0010
+		}
+
+		# CASO B: Quien da a luz es el prisionero NPC
+		else_if = {
+			limit = { has_variable = dg_embarazo_prision_es_victima }
+			save_scope_as = progenitor_prisionero_scope
+			var:dg_otro_progenitor = {
+				save_scope_as = gobernante_padre
+			}
+			create_character = {
+				employer = scope:gobernante_padre
+				father = scope:gobernante_padre
+				real_father = scope:gobernante_padre
+				genetic_father = scope:gobernante_padre
+				mother = root
+				genetic_mother = root
+				age = 0
+				dynasty_house = scope:gobernante_padre.house
+				culture = scope:gobernante_padre.culture
+				faith = scope:gobernante_padre.faith
+				random_traits = yes
+				save_scope_as = recien_nacido_prision
+			}
+			scope:recien_nacido_prision = {
+				set_variable = {
+					name = progenitor_prision
+					value = root
+				}
+			}
+			remove_variable = abusador_en_prision
+			remove_variable = dg_embarazo_prision_es_victima
+			scope:gobernante_padre = {
+				add_secret = {
+					type = secret_prison_child
+					target = scope:recien_nacido_prision
+				}
+				trigger_event = prisioneros_mod_event.0010
+			}
+		}
+
+		# CASO C: Embarazo fuera de prisión con 'dos_generos' -> También exige solución política
+		else = {
+			var:dg_otro_progenitor = {
+				save_scope_as = progenitor_prisionero_scope
+			}
+			if = {
+				limit = { exists = root.employer }
+				root.employer = { save_scope_as = corte_nacimiento }
+			}
+			else = {
+				root = { save_scope_as = corte_nacimiento }
+			}
+
+			create_character = {
+				employer = scope:corte_nacimiento
+				father = root
+				real_father = root
+				genetic_father = root
+				mother = scope:progenitor_prisionero_scope
+				genetic_mother = scope:progenitor_prisionero_scope
+				age = 0
+				culture = root.culture
+				faith = root.faith
+				random_traits = yes
+				save_scope_as = recien_nacido_prision
+			}
+
+			scope:recien_nacido_prision = {
+				set_variable = {
+					name = progenitor_prision
+					value = scope:progenitor_prisionero_scope
+				}
+			}
+
+			# Si es gobernante (jugador o IA), dispara el evento político para resolver el escándalo
+			if = {
+				limit = {
+					OR = {
+						is_ai = no
+						is_ruler = yes
+					}
+				}
+				add_secret = {
+					type = secret_prison_child
+					target = scope:recien_nacido_prision
+				}
+				trigger_event = prisioneros_mod_event.0010
+			}
+			else = {
+				# Si es un cortesano sin tierras, hereda la casa directamente
+				if = {
+					limit = { exists = root.house }
+					scope:recien_nacido_prision = { set_house = root.house }
+				}
+			}
+		}
+
+		remove_variable = dg_otro_progenitor
+	}
+}

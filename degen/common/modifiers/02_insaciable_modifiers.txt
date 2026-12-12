@@ -1,0 +1,14 @@
+insaciable_victima_lvl1_modifier = {
+	icon = health_negative
+	health = -0.25
+}
+
+insaciable_victima_lvl2_modifier = {
+	icon = health_negative
+	health = -0.75
+}
+
+insaciable_victima_lvl3_modifier = {
+	icon = health_negative
+	health = -1.50
+}

@@ -1,0 +1,138 @@
+namespace = angel_culture_event
+
+# ==============================================================================
+# 0001: BODAS DE UNIÓN TRAS LA GUERRA (Tradición 7: Sacred Liberation)
+# ==============================================================================
+angel_culture_event.0001 = {
+	type = character_event
+	title = angel_culture_event.0001.t
+	desc = angel_culture_event.0001.desc
+	theme = family
+
+	trigger = {
+		culture = culture:angel_culture
+		is_landed = yes
+	}
+
+	left_portrait = { character = root animation = happiness }
+
+	# Opción A: Celebrar matrimonios masivos entre tus cortesanos y los nobles vencidos convertidos
+	option = {
+		name = angel_culture_event.0001.a
+
+		every_courtier = {
+			limit = {
+				is_adult = yes
+				is_married = no
+				is_imprisoned = no
+				NOT = { this = root }
+				NOT = { has_trait = demon }
+			}
+			save_scope_as = novio_angel
+			random_courtier = {
+				limit = {
+					is_adult = yes
+					is_married = no
+					is_imprisoned = no
+					NOT = { this = scope:novio_angel }
+					NOT = { this = root }
+					NOT = { has_trait = demon }
+				}
+				save_scope_as = novia_angel
+			}
+			if = {
+				limit = { exists = scope:novia_angel }
+				scope:novio_angel = {
+					marry = scope:novia_angel
+					set_relation_soulmate = scope:novia_angel
+					had_sex_with_effect = {
+						CHARACTER = scope:novia_angel
+						PREGNANCY_CHANCE = 75
+					}
+				}
+			}
+		}
+
+		add_piety = 400
+		add_prestige = 300
+		add_stress = -50
+	}
+
+	# Opción B: Bendecir los nuevos lazos familiares con dotes del tesoro real
+	option = {
+		name = angel_culture_event.0001.b
+		add_piety = 600
+		if = {
+			limit = { exists = dynasty }
+			dynasty = { add_dynasty_prestige = 300 }
+		}
+	}
+}
+
+# ==============================================================================
+# 0002: CELEBRACIÓN COMUNITARIA DE HOSPITALIDAD Y REDENCIÓN (Tradición 4)
+# ==============================================================================
+angel_culture_event.0002 = {
+	type = character_event
+	title = angel_culture_event.0002.t
+	desc = angel_culture_event.0002.desc
+	theme = diplomacy
+
+	trigger = {
+		culture = culture:angel_culture
+		is_landed = yes
+		is_at_war = no
+	}
+
+	left_portrait = { character = root animation = happiness }
+
+	# Opción A: Abrir las puertas del palacio a viajeros, campesinos y cautivos redimidos
+	option = {
+		name = angel_culture_event.0002.a
+
+		add_stress = -400
+		add_piety = 300
+		add_character_modifier = {
+			modifier = good_heart
+			years = 5
+		}
+
+		# Todos los personajes de cultura Ángel en tu corte ganan +25 en sus habilidades
+		every_courtier = {
+			limit = {
+				is_alive = yes
+				culture = culture:angel_culture
+			}
+			add_stress = -400
+			add_character_modifier = {
+				modifier = bendicion_festividad_angel
+				years = 5
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_alive = yes
+				culture = culture:angel_culture
+			}
+			add_stress = -400
+			add_character_modifier = {
+				modifier = bendicion_festividad_angel
+				years = 5
+			}
+		}
+	}
+
+	# Opción B: Liberar a todos los prisioneros en nombre de la Hospitalidad Sagrada
+	option = {
+		name = angel_culture_event.0002.b
+		every_prisoner = {
+			limit = { is_alive = yes NOT = { has_trait = demon } }
+			release_from_prison = yes
+			set_culture = culture:angel_culture
+			set_character_faith = faith:angel_faith
+		}
+		add_piety = 500
+		add_prestige = 300
+		add_stress = -400
+	}
+}

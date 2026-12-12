@@ -1,0 +1,90 @@
+# Tenet 1 (Holy Pacifism): Voto de No Letalidad (0% bajas letales, 100% captura)
+voto_de_no_letalidad = {
+	icon = martial_positive
+	enemy_fatal_casualties_mult = -1.0
+	prisoner_capture_chance = 1.0
+}
+
+# Tenet 2 (Holy Values): Tesorero de los Pobres y Alma Renacida
+tesorero_de_los_pobres = {
+	icon = stewardship_positive
+	build_gold_cost = -0.25
+	monthly_piety_gain_mult = 0.20
+}
+
+alma_renacida = {
+	icon = learning_positive
+	learning = 1
+	monthly_lifestyle_xp_gain_mult = 0.10
+}
+
+faro_de_virtud = {
+	icon = diplomacy_positive
+	diplomacy = 2
+	learning = 2
+	general_opinion = 15
+}
+
+# Tenet 3 (Holy Lineage): Alianza Conyugal Bendita (Fieles sin amantes: +2 o +3 a todo)
+alianza_conyugal_bendita = {
+	icon = family_positive
+	diplomacy = 2
+	martial = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	fertility = 0.25
+	stress_gain_mult = -0.20
+}
+
+alianza_conyugal_almas_gemelas = {
+	icon = family_positive
+	diplomacy = 3
+	martial = 3
+	stewardship = 3
+	intrigue = 3
+	learning = 3
+	fertility = 0.35
+	stress_gain_mult = -0.30
+}
+
+# Tenet 3 (Holy Lineage): Bendición de Cuna Luminosa (Recién nacidos)
+bendicion_de_cuna_luminosa = {
+	icon = health_positive
+	diplomacy = 2
+	stewardship = 2
+	learning = 2
+	health = 1.0
+	monthly_lifestyle_xp_gain_mult = 0.20
+}
+
+# Tenet 3 (Holy Lineage): Luz de Virtud Encarnada (Niveles 1, 2 y 3 para NPCs y jugadores virtuosos)
+luz_de_virtud_encarnada_1 = {
+	icon = piety_positive
+	diplomacy = 1
+	martial = 1
+	stewardship = 1
+	intrigue = 1
+	learning = 1
+	prowess = 1
+}
+
+luz_de_virtud_encarnada_2 = {
+	icon = piety_positive
+	diplomacy = 2
+	martial = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+	prowess = 2
+}
+
+luz_de_virtud_encarnada_3 = {
+	icon = piety_positive
+	diplomacy = 3
+	martial = 3
+	stewardship = 3
+	intrigue = 3
+	learning = 3
+	prowess = 3
+}

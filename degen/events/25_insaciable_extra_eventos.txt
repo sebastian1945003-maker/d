@@ -1,0 +1,62 @@
+namespace = insaciable_mod_event
+
+# ==============================================================================
+# 0005: ENCUENTRO VOLUNTARIO PARA SACIAR EL IMPULSO (Estrés baja a 0)
+# ==============================================================================
+insaciable_mod_event.0005 = {
+	type = character_event
+	title = insaciable_mod_event.0005.t
+	desc = insaciable_mod_event.0005.desc
+	theme = seduce
+
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = lust
+		outfit_tags = { no_clothes }
+	}
+	right_portrait = {
+		character = scope:insaciable_pareja_voluntaria
+		animation = flirtation
+		outfit_tags = { no_clothes }
+	}
+
+	# Opción A: Con riesgo de embarazo (10 reglas) -> Estrés baja a 0
+	option = {
+		name = insaciable_mod_event.0005.a
+
+		had_sex_with_effect = {
+			CHARACTER = scope:insaciable_pareja_voluntaria
+			PREGNANCY_CHANCE = 0
+		}
+
+		dos_generos_aplicar_embarazo_effect = {
+			SUJETO_A = root
+			SUJETO_B = scope:insaciable_pareja_voluntaria
+			ES_PRISION = no
+		}
+
+		insaciable_resetear_estres_cero = yes
+		scope:insaciable_pareja_voluntaria = {
+			add_stress = -25
+			add_opinion = { target = root modifier = love_opinion opinion = 15 }
+		}
+	}
+
+	# Opción B: Sin riesgo de embarazo -> Estrés baja a 0
+	option = {
+		name = insaciable_mod_event.0005.b
+
+		had_sex_with_effect = {
+			CHARACTER = scope:insaciable_pareja_voluntaria
+			PREGNANCY_CHANCE = 0
+		}
+
+		insaciable_resetear_estres_cero = yes
+		scope:insaciable_pareja_voluntaria = {
+			add_stress = -25
+			add_opinion = { target = root modifier = love_opinion opinion = 15 }
+		}
+	}
+}

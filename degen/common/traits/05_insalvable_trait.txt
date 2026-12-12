@@ -1,0 +1,116 @@
+# INSALVABLE
+insalvable = {
+	icon = "gfx/interface/icons/traits/kinslayer_3.dds"
+
+	opposites = {
+		angel
+		human_angel
+	}
+
+	# Odio General, Atracción Repulsiva y Género (-100000 / -1000)
+	general_opinion = -100000
+	attraction_opinion = -100000
+	opinion_of_male_rulers = -1000
+	opinion_of_female_rulers = -1000
+
+	# Odio de Familia, Hijos, Herederos y Dinastía (-1000)
+	close_relative_opinion = -1000
+	dynasty_opinion = -1000
+	dynasty_house_opinion = -1000
+	spouse_opinion = -1000
+	twin_opinion = -1000
+	child_opinion = -1000
+	player_heir_opinion = -1000
+	eligible_child_opinion = -1000
+	eligible_child_except_player_heir_opinion = -1000
+	child_except_player_heir_opinion = -1000
+	opinion_of_parents = -1000
+
+	# Odio de Vasallos, Consejeros, Corte, Prisioneros y Viaje (-1000)
+	vassal_opinion = -1000
+	direct_vassal_opinion = -1000
+	powerful_vassal_opinion = -1000
+	councillor_opinion = -1000
+	fellow_vassal_opinion = -1000
+	liege_opinion = -1000
+	opinion_of_liege = -1000
+	opinion_of_vassal = -1000
+	independent_ruler_opinion = -1000
+	courtier_opinion = -1000
+	guest_opinion = -1000
+	courtier_and_guest_opinion = -1000
+	prisoner_opinion = -1000
+	travel_companion_opinion = -1000
+	fellow_confederation_member_opinion = -1000
+
+	# Odio de Tributarios y Soberanos (-1000)
+	tributary_opinion = -1000
+	opinion_of_tributary = -1000
+	fellow_tributary_opinion = -1000
+	suzerain_opinion = -1000
+	opinion_of_suzerain = -1000
+	different_faith_suzerain_opinion = -1000
+	opinion_of_different_faith_suzerain = -1000
+
+	# Odio de todas las Posturas de Vasallos (Vassal Stances)
+	courtly_opinion = -1000
+	glory_hound_opinion = -1000
+	parochial_opinion = -1000
+	zealot_opinion = -1000
+	minority_opinion = -1000
+	belligerent_opinion = -1000
+
+	# Odio de todos los Tipos de Gobierno de Vasallos
+	feudal_vassal_opinion = -1000
+	clan_vassal_opinion = -1000
+	tribal_vassal_opinion = -1000
+	republic_vassal_opinion = -1000
+	theocratic_vassal_opinion = -1000
+	religious_vassal_opinion = -1000
+
+	# Odio Cultural, Religioso, Clerical y Revueltas Populares
+	same_culture_opinion = -1000
+	different_culture_opinion = -1000
+	opinion_of_same_culture = -1000
+	opinion_of_different_culture = -1000
+	same_faith_opinion = -1000
+	different_faith_opinion = -1000
+	opinion_of_same_faith = -1000
+	opinion_of_different_faith = -1000
+	different_faith_liege_opinion = -1000
+	opinion_of_different_faith_liege = -1000
+	same_rite_opinion = -1000
+	same_faith_different_rite_opinion = -1000
+	clergy_opinion = -1000
+	religious_head_opinion = -1000
+	realm_priest_opinion = -1000
+	popular_opinion_add = -1000
+
+	# Temor (Dread) y Tiranía al Máximo + Caída de Legitimidad
+	dread_baseline_add = 100
+	monthly_dread = 100
+	dread_gain_mult = 10.0
+	dread_decay_mult = -1.0
+	monthly_tyranny = 100
+	tyranny_gain_mult = 10.0
+	tyranny_loss_mult = -1.0
+	legitimacy_gain_mult = -1.0
+	legitimacy_loss_mult = 10.0
+
+	# Caos Interno: Estrés, Descontrol, Ruina y Vulnerabilidad a Complots
+	stress_gain_mult = 10.0
+	stress_loss_mult = -1.0
+	monthly_control_change = -100
+	domain_tax_mult = -1.0
+	vassal_tax_contribution_mult = -1.0
+	monthly_prestige = -100
+	monthly_piety = -100
+	monthly_influence = -100
+	monthly_dynasty_prestige = -100
+	owned_scheme_secrecy_add = -100
+	enemy_hostile_scheme_success_chance_add = 100
+	enemy_hostile_scheme_phase_duration_add = -100
+
+	ruler_designer_cost = -100
+	shown_in_ruler_designer = yes
+}

@@ -1,0 +1,31 @@
+segadores_de_sombras = {
+	type = skirmishers
+	icon = skirmishers
+
+	damage = 42
+	toughness = 24
+	pursuit = 55
+	screen = 35
+
+	terrain_bonus = {
+		forest = { damage = 15 pursuit = 20 }
+		hills = { damage = 15 pursuit = 15 }
+		mountains = { damage = 20 toughness = 10 }
+	}
+
+	counters = {
+		heavy_infantry = 1.5
+		pikemen = 1.5
+	}
+
+	can_recruit = {
+		culture = { has_cultural_parameter = unlock_maa_segadores_de_sombras }
+	}
+
+	buy_cost = { gold = 75 }
+	low_maintenance_cost = { gold = 0.25 }
+	high_maintenance_cost = { gold = 0.75 }
+
+	stack = 100
+	ai_quality = { value = 100 }
+}

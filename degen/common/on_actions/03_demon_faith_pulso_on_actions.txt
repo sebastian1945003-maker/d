@@ -1,0 +1,86 @@
+# ==============================================================================
+# PULSO DE LOS 50 EVENTOS DE LOS 3 TENETS DE 'DEMON_FAITH'
+# ==============================================================================
+on_yearly_pulse_character = {
+	on_actions = {
+		demon_faith_tenets_yearly_events
+	}
+}
+
+demon_faith_tenets_yearly_events = {
+	trigger = {
+		faith = faith:demon_faith
+		is_adult = yes
+		is_imprisoned = no
+	}
+	effect = {
+		random_list = {
+			45 = { }
+			55 = {
+				trigger_event = {
+					on_action = demon_faith_pool_50_eventos
+				}
+			}
+		}
+	}
+}
+
+demon_faith_pool_50_eventos = {
+	random_events = {
+		# TENET 1: APOTEOSIS DEL ABISMO (20 Eventos: 1001 - 1020)
+		100 = demon_t1_event.1001
+		100 = demon_t1_event.1002
+		100 = demon_t1_event.1003
+		100 = demon_t1_event.1004
+		100 = demon_t1_event.1005
+		100 = demon_t1_event.1006
+		100 = demon_t1_event.1007
+		100 = demon_t1_event.1008
+		100 = demon_t1_event.1009
+		100 = demon_t1_event.1010
+		100 = demon_t1_event.1011
+		100 = demon_t1_event.1012
+		100 = demon_t1_event.1013
+		100 = demon_t1_event.1014
+		100 = demon_t1_event.1015
+		100 = demon_t1_event.1016
+		100 = demon_t1_event.1017
+		100 = demon_t1_event.1018
+		100 = demon_t1_event.1019
+		100 = demon_t1_event.1020
+
+		# TENET 2: CATEDRAL DE LA DISCORDIA Y EL VACÍO (20 Eventos: 2001 - 2020)
+		100 = demon_t2_event.2001
+		100 = demon_t2_event.2002
+		100 = demon_t2_event.2003
+		100 = demon_t2_event.2004
+		100 = demon_t2_event.2005
+		100 = demon_t2_event.2006
+		100 = demon_t2_event.2007
+		100 = demon_t2_event.2008
+		100 = demon_t2_event.2009
+		100 = demon_t2_event.2010
+		100 = demon_t2_event.2011
+		100 = demon_t2_event.2012
+		100 = demon_t2_event.2013
+		100 = demon_t2_event.2014
+		100 = demon_t2_event.2015
+		100 = demon_t2_event.2016
+		100 = demon_t2_event.2017
+		100 = demon_t2_event.2018
+		100 = demon_t2_event.2019
+		100 = demon_t2_event.2020
+
+		# TENET 3: CÓDIGO DE LA INFAMIA SAGRADA (10 Eventos: 3001 - 3010)
+		120 = demon_t3_event.3001
+		120 = demon_t3_event.3002
+		120 = demon_t3_event.3003
+		120 = demon_t3_event.3004
+		120 = demon_t3_event.3005
+		120 = demon_t3_event.3006
+		120 = demon_t3_event.3007
+		120 = demon_t3_event.3008
+		120 = demon_t3_event.3009
+		120 = demon_t3_event.3010
+	}
+}

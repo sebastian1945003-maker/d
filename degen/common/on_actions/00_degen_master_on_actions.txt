@@ -1,0 +1,48 @@
+# ==============================================================================
+# ARCHIVO MAESTRO DE ON_ACTIONS DEL MOD DEGEN (Evita colisiones entre archivos)
+# ==============================================================================
+
+on_birth_child = {
+	on_actions = {
+		prisioneros_mod_on_birth
+		human_demon_on_birth
+		human_angel_on_birth
+		demon_culture_sangre_pasional_on_birth
+		angel_faith_on_birth_blessing
+		angel_culture_on_birth_twins
+	}
+}
+
+on_yearly_pulse_character = {
+	on_actions = {
+		dos_generos_yearly_check
+		demon_faith_tenets_yearly_events
+		demon_culture_yearly_modifiers
+		angel_faith_yearly_mechanics
+		angel_culture_yearly_events
+		degen_peacetime_events
+	}
+}
+
+on_monthly_pulse_character = {
+	on_actions = {
+		demon_monthly_pulse
+		absolute_demloyal_faction_block
+		angel_monthly_purity_pulse
+		absolute_loyal_faction_block
+		angel_culture_monthly_pulse
+	}
+}
+
+on_stress_level_changed = {
+	on_actions = {
+		demon_override_stress_crisis
+		angel_override_stress_crisis
+	}
+}
+
+on_war_won_attacker = {
+	on_actions = {
+		degen_post_war_events
+	}
+}

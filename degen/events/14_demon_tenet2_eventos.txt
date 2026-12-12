@@ -1,0 +1,473 @@
+namespace = demon_t2_event
+
+# 2001: La Quema de las Escrituras Vacías
+demon_t2_event.2001 = {
+	type = character_event
+	title = demon_t2_event.2001.t
+	desc = demon_t2_event.2001.desc
+	theme = faith
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t2_event.2001.a
+		add_piety = 600
+		add_dread = 25
+		add_stress = -40
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2001.b
+		add_piety = 350
+		add_intrigue_skill = 2
+	}
+}
+
+# 2002: El Sermón de la Nada Absoluta
+demon_t2_event.2002 = {
+	type = character_event
+	title = demon_t2_event.2002.t
+	desc = demon_t2_event.2002.desc
+	theme = faith
+	trigger = { is_landed = yes }
+	left_portrait = { character = root animation = schadenfreude }
+	option = {
+		name = demon_t2_event.2002.a
+		capital_county = { set_county_faith = faith:demon_faith }
+		add_gold = 300
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2002.b
+		add_piety = 500
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 2003: El Juicio contra la Virtud
+demon_t2_event.2003 = {
+	type = character_event
+	title = demon_t2_event.2003.t
+	desc = demon_t2_event.2003.desc
+	theme = intrigue
+	trigger = {
+		any_vassal = {
+			is_alive = yes
+			NOT = { has_trait = angel }
+			OR = { has_trait = chaste has_trait = honest has_trait = compassionate }
+		}
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				NOT = { has_trait = angel }
+				OR = { has_trait = chaste has_trait = honest has_trait = compassionate }
+			}
+			save_scope_as = noble_virtuoso_t2
+		}
+	}
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:noble_virtuoso_t2 animation = fear }
+	option = {
+		name = demon_t2_event.2003.a
+		add_gold = 300
+		add_piety = 250
+		add_hook = { type = loyalty_hook target = scope:noble_virtuoso_t2 }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2003.b
+		scope:noble_virtuoso_t2 = {
+			remove_trait = chaste
+			remove_trait = honest
+			add_trait = lustful
+			add_trait = deceitful
+			set_relation_lover = root
+		}
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 2004: La Red de los Amantes Traidores
+demon_t2_event.2004 = {
+	type = character_event
+	title = demon_t2_event.2004.t
+	desc = demon_t2_event.2004.desc
+	theme = intrigue
+	trigger = { any_relation = { type = lover is_alive = yes } }
+	immediate = { random_relation = { type = lover limit = { is_alive = yes } save_scope_as = amante_t2_04 } }
+	left_portrait = { character = root animation = scheme }
+	right_portrait = { character = scope:amante_t2_04 animation = flirtation }
+	option = {
+		name = demon_t2_event.2004.a
+		add_piety = 300
+		add_intrigue_skill = 2
+	}
+	option = {
+		name = demon_t2_event.2004.b
+		add_hook = { type = loyalty_hook target = scope:amante_t2_04 }
+		add_stress = -30
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 2005: El Banquete de las Máscaras Caídas
+demon_t2_event.2005 = {
+	type = character_event
+	title = demon_t2_event.2005.t
+	desc = demon_t2_event.2005.desc
+	theme = seduce
+	left_portrait = { character = root animation = schadenfreude outfit_tags = { no_clothes } }
+	option = {
+		name = demon_t2_event.2005.a
+		add_piety = 400
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2005.b
+		add_piety = 250
+		random_courtier = {
+			limit = { is_adult = yes is_imprisoned = no NOT = { this = root } }
+			had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = 50 }
+		}
+	}
+}
+
+# 2006: El Nacimiento del Vástago del Vacío
+demon_t2_event.2006 = {
+	type = character_event
+	title = demon_t2_event.2006.t
+	desc = demon_t2_event.2006.desc
+	theme = family
+	trigger = { any_child = { is_alive = yes } }
+	immediate = { random_child = { limit = { is_alive = yes } save_scope_as = vastago_vacio } }
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:vastago_vacio animation = idle }
+	option = {
+		name = demon_t2_event.2006.a
+		scope:vastago_vacio = {
+			add_diplomacy_skill = 2
+			add_martial_skill = 2
+			add_stewardship_skill = 2
+			add_intrigue_skill = 2
+			add_learning_skill = 2
+		}
+		add_piety = 300
+	}
+	option = {
+		name = demon_t2_event.2006.b
+		scope:vastago_vacio = { add_trait = deceitful add_intrigue_skill = 3 }
+	}
+}
+
+# 2007: La Subasta de Secretos de Alcoba
+demon_t2_event.2007 = {
+	type = character_event
+	title = demon_t2_event.2007.t
+	desc = demon_t2_event.2007.desc
+	theme = intrigue
+	trigger = { is_landed = yes }
+	left_portrait = { character = root animation = scheme }
+	option = {
+		name = demon_t2_event.2007.a
+		add_gold = 400
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2007.b
+		add_piety = 300
+		add_dread = 20
+	}
+}
+
+# 2008: El Duelo de la Humillación Pública
+demon_t2_event.2008 = {
+	type = character_event
+	title = demon_t2_event.2008.t
+	desc = demon_t2_event.2008.desc
+	theme = martial
+	trigger = { any_courtier = { is_adult = yes is_imprisoned = no NOT = { this = root } } }
+	immediate = { random_courtier = { limit = { is_adult = yes is_imprisoned = no NOT = { this = root } } save_scope_as = duelista_humillado } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:duelista_humillado animation = fear outfit_tags = { no_clothes } }
+	option = {
+		name = demon_t2_event.2008.a
+		scope:duelista_humillado = { add_trait = flagellant add_prowess_skill = 2 }
+		add_piety = 200
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2008.b
+		scope:duelista_humillado = { set_relation_lover = root }
+		add_piety = 250
+	}
+}
+
+# 2009: La Cámara de la Verdad Dolorosa
+demon_t2_event.2009 = {
+	type = character_event
+	title = demon_t2_event.2009.t
+	desc = demon_t2_event.2009.desc
+	theme = prison
+	trigger = { any_prisoner = { is_adult = yes } }
+	immediate = { random_prisoner = { limit = { is_adult = yes } save_scope_as = prisionero_camara } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:prisionero_camara animation = terror }
+	option = {
+		name = demon_t2_event.2009.a
+		add_stress = -40
+		add_piety = 250
+		add_hook = { type = loyalty_hook target = scope:prisionero_camara }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2009.b
+		scope:prisionero_camara = { release_from_prison = yes add_trait = scarred }
+		add_piety = 300
+	}
+}
+
+# 2010: La Cena Secreta del Círculo Íntimo
+demon_t2_event.2010 = {
+	type = character_event
+	title = demon_t2_event.2010.t
+	desc = demon_t2_event.2010.desc
+	theme = dread
+	trigger = { any_prisoner = { is_adult = yes } }
+	immediate = { random_prisoner = { limit = { is_adult = yes } save_scope_as = victima_cena } }
+	left_portrait = { character = root animation = schadenfreude }
+	right_portrait = { character = scope:victima_cena animation = terror }
+	option = {
+		name = demon_t2_event.2010.a
+		scope:victima_cena = { death = { death_reason = death_eaten killer = root } }
+		add_trait = cannibal
+		add_piety = 300
+		every_vassal = { limit = { NOT = { has_trait = angel } } add_trait = cannibal }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2010.b
+		scope:victima_cena = { death = { death_reason = death_eaten killer = root } }
+		add_trait = cannibal
+		add_intrigue_skill = 2
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 2011: La Máscara del Falso Converso
+demon_t2_event.2011 = {
+	type = character_event
+	title = demon_t2_event.2011.t
+	desc = demon_t2_event.2011.desc
+	theme = intrigue
+	left_portrait = { character = root animation = scheme }
+	option = {
+		name = demon_t2_event.2011.a
+		add_intrigue_skill = 2
+		add_piety = 300
+	}
+	option = {
+		name = demon_t2_event.2011.b
+		add_piety = 400
+		add_dread = 15
+	}
+}
+
+# 2012: El Secuestro del Heredero Puro
+demon_t2_event.2012 = {
+	type = character_event
+	title = demon_t2_event.2012.t
+	desc = demon_t2_event.2012.desc
+	theme = intrigue
+	trigger = { is_landed = yes }
+	left_portrait = { character = root animation = schadenfreude }
+	option = {
+		name = demon_t2_event.2012.a
+		create_character = {
+			employer = root
+			age = 12
+			culture = root.culture
+			faith = faith:catholic
+			random_traits = yes
+			save_scope_as = heredero_secuestrado
+		}
+		scope:heredero_secuestrado = { imprison = { target = root type = dungeon } }
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2012.b
+		add_gold = 450
+		add_piety = 400
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 2013: La Gran Cruzada de las Sombras
+demon_t2_event.2013 = {
+	type = character_event
+	title = demon_t2_event.2013.t
+	desc = demon_t2_event.2013.desc
+	theme = martial
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t2_event.2013.a
+		add_intrigue_skill = 3
+		add_piety = 400
+	}
+	option = {
+		name = demon_t2_event.2013.b
+		add_prowess_skill = 4
+		add_piety = 500
+	}
+}
+
+# 2014: La Profanación del Relicario Mayor
+demon_t2_event.2014 = {
+	type = character_event
+	title = demon_t2_event.2014.t
+	desc = demon_t2_event.2014.desc
+	theme = faith
+	left_portrait = { character = root animation = schadenfreude }
+	option = {
+		name = demon_t2_event.2014.a
+		add_piety = 1000
+		add_intrigue_perk_points = 2
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2014.b
+		add_intrigue_skill = 3
+		add_piety = 500
+		demon_acto_malvado_recompensa = yes
+	}
+}
+
+# 2015: El Susurro en la Oscuridad (Adorcismo del Vacío)
+demon_t2_event.2015 = {
+	type = character_event
+	title = demon_t2_event.2015.t
+	desc = demon_t2_event.2015.desc
+	theme = intrigue
+	left_portrait = { character = root animation = madness }
+	option = {
+		name = demon_t2_event.2015.a
+		add_trait = possessed_1
+		add_intrigue_skill = 4
+	}
+	option = {
+		name = demon_t2_event.2015.b
+		random_vassal = { limit = { NOT = { has_trait = angel } } root = { add_hook = { type = loyalty_hook target = prev } } }
+		add_piety = 300
+	}
+}
+
+# 2016: La Revelación del Espejo Negro (Esoterismo)
+demon_t2_event.2016 = {
+	type = character_event
+	title = demon_t2_event.2016.t
+	desc = demon_t2_event.2016.desc
+	theme = learning
+	left_portrait = { character = root animation = thinking }
+	option = {
+		name = demon_t2_event.2016.a
+		add_trait = lifestyle_mystic
+		add_learning_skill = 3
+		add_piety = 500
+	}
+	option = {
+		name = demon_t2_event.2016.b
+		every_vassal = { add_intrigue_skill = 2 }
+		add_piety = 300
+	}
+}
+
+# 2017: La Escuela de las Víboras (Educación Infantil)
+demon_t2_event.2017 = {
+	type = character_event
+	title = demon_t2_event.2017.t
+	desc = demon_t2_event.2017.desc
+	theme = intrigue
+	trigger = { any_child = { age >= 10 age <= 16 } }
+	immediate = { random_child = { limit = { age >= 10 age <= 16 } save_scope_as = alumno_vibora } }
+	left_portrait = { character = root animation = scheme }
+	right_portrait = { character = scope:alumno_vibora animation = thinking }
+	option = {
+		name = demon_t2_event.2017.a
+		scope:alumno_vibora = { remove_trait = honest add_trait = deceitful add_intrigue_skill = 2 }
+	}
+	option = {
+		name = demon_t2_event.2017.b
+		scope:alumno_vibora = { remove_trait = chaste add_trait = lustful }
+	}
+}
+
+# 2018: El Pacto de la Sangre Inmortal
+demon_t2_event.2018 = {
+	type = character_event
+	title = demon_t2_event.2018.t
+	desc = demon_t2_event.2018.desc
+	theme = family
+	trigger = { any_child = { is_alive = yes } }
+	immediate = { random_child = { limit = { is_alive = yes } save_scope_as = hijo_inmortal_t2 } }
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:hijo_inmortal_t2 animation = idle }
+	option = {
+		name = demon_t2_event.2018.a
+		scope:hijo_inmortal_t2 = { add_trait = pure_blooded }
+		add_piety = 300
+	}
+	option = {
+		name = demon_t2_event.2018.b
+		every_courtier = {
+			limit = { is_female = yes is_adult = yes is_pregnant = no age < 46 }
+			make_pregnant = { father = root }
+		}
+	}
+}
+
+# 2019: La Huelga de los Fanáticos Pacíficos
+demon_t2_event.2019 = {
+	type = character_event
+	title = demon_t2_event.2019.t
+	desc = demon_t2_event.2019.desc
+	theme = dread
+	trigger = { is_landed = yes is_at_war = no }
+	left_portrait = { character = root animation = rage }
+	option = {
+		name = demon_t2_event.2019.a
+		add_stress = -50
+		add_piety = 300
+		demon_acto_malvado_recompensa = yes
+	}
+	option = {
+		name = demon_t2_event.2019.b
+		spawn_army = {
+			name = "Fanáticos de la Discordia"
+			levies = 2500
+			location = root.capital_province
+			inheritable = no
+		}
+	}
+}
+
+# 2020: La Disolución en el Veneno Sagrado
+demon_t2_event.2020 = {
+	type = character_event
+	title = demon_t2_event.2020.t
+	desc = demon_t2_event.2020.desc
+	theme = faith
+	trigger = { age >= 60 NOT = { has_trait = demon } }
+	left_portrait = { character = root animation = grief }
+	option = {
+		name = demon_t2_event.2020.a
+		if = {
+			limit = { exists = player_heir }
+			player_heir = { add_piety = 1000 add_prestige = 500 }
+		}
+		death = { death_reason = death_suicide }
+	}
+	option = {
+		name = demon_t2_event.2020.b
+		add_piety = -400
+	}
+}
+

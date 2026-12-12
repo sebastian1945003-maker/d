@@ -1,0 +1,100 @@
+# ==============================================================================
+# DECISIONES RELIGIOSAS DE 'ANGEL_FAITH' Y DEL RASGO 'ANGEL'
+# ==============================================================================
+
+# 1. Convertir la Religión de todos los vasallos, cortesanos y caballeros a 'angel_faith' (Conde+)
+angel_convertir_religion_subditos_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	desc = angel_convertir_religion_subditos_decision_desc
+	selection_tooltip = angel_convertir_religion_subditos_decision_tooltip
+
+	is_shown = {
+		has_trait = angel
+		highest_held_title_tier >= tier_county
+	}
+
+	is_valid = {
+		highest_held_title_tier >= tier_county
+	}
+
+	effect = {
+		every_vassal_or_below = {
+			limit = { is_alive = yes NOT = { this = root } NOT = { has_trait = demon } }
+			set_character_faith = faith:angel_faith
+		}
+		every_courtier = {
+			limit = { is_alive = yes NOT = { this = root } NOT = { has_trait = demon } }
+			set_character_faith = faith:angel_faith
+		}
+		every_knight = {
+			limit = { is_alive = yes NOT = { this = root } NOT = { has_trait = demon } }
+			set_character_faith = faith:angel_faith
+		}
+		add_piety = 500
+	}
+
+	ai_check_interval = 0
+}
+
+# 2. Meditar en el Santuario (Tenet 2: Inner Journey -> Reduce estrés y suma Erudición/Piedad)
+angel_faith_meditar_santuario_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	desc = angel_faith_meditar_santuario_decision_desc
+	selection_tooltip = angel_faith_meditar_santuario_decision_tooltip
+
+	cooldown = { years = 2 }
+
+	is_shown = {
+		faith = faith:angel_faith
+	}
+
+	effect = {
+		trigger_event = angel_t2_event.2005
+	}
+
+	ai_check_interval = 0
+}
+
+# 3. Asamblea de Cautivos Redimidos (Tenet 1: Holy Pacifism -> Libera prisioneros por Piedad masiva)
+angel_faith_asamblea_cautivos_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	desc = angel_faith_asamblea_cautivos_decision_desc
+	selection_tooltip = angel_faith_asamblea_cautivos_decision_tooltip
+
+	cooldown = { years = 2 }
+
+	is_shown = {
+		faith = faith:angel_faith
+	}
+
+	is_valid = {
+		any_prisoner = { count >= 1 }
+	}
+
+	effect = {
+		trigger_event = angel_t1_event.1002
+	}
+
+	ai_check_interval = 0
+}
+
+# 4. Tomar Votos de Pobreza Sagrada (Tenet 2: Vows of Poverty / Asceticism)
+angel_faith_votos_pobreza_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	desc = angel_faith_votos_pobreza_decision_desc
+	selection_tooltip = angel_faith_votos_pobreza_decision_tooltip
+
+	is_shown = {
+		faith = faith:angel_faith
+		NOT = { has_trait = temperate }
+	}
+
+	effect = {
+		add_trait = temperate
+		add_trait = humble
+		add_piety = 500
+		add_stress = -50
+	}
+
+	ai_check_interval = 0
+}

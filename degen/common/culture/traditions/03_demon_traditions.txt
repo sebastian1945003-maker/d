@@ -1,0 +1,197 @@
+# ==============================================================================
+# LAS 8 TRADICIONES DE LA CULTURA DEMON
+# ==============================================================================
+
+# 1. SOCIAL: Conquistadores de Alcobas sin Fronteras
+tradition_demon_conquistadores_alcobas = {
+	category = societal
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = crown.dds
+	}
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 35
+		personal_scheme_power_add = 35
+		fertility = 0.20
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.15
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.15
+		different_culture_opinion = 15
+		different_faith_opinion = 15
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 2. SOCIAL: Nido de Víboras Cortesanas
+tradition_demon_nido_viboras = {
+	category = societal
+	layers = {
+		0 = intrigue
+		1 = western
+		4 = dagger.dds
+	}
+
+	parameters = {
+		hooks_last_longer = yes
+		ai_more_likely_to_scheme = yes
+	}
+
+	character_modifier = {
+		owned_hostile_scheme_success_chance_add = 35
+		hostile_scheme_power_add = 35
+		intrigue = 2
+		dread_gain_mult = 0.25
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 3. REALM: Ley del Más Cruel
+tradition_demon_ley_mas_cruel = {
+	category = realm
+	layers = {
+		0 = martial
+		1 = western
+		4 = executioner.dds
+	}
+
+	parameters = {
+		can_duel_for_council_position = yes
+	}
+
+	character_modifier = {
+		dread_gain_mult = 0.40
+		tyranny_gain_mult = -0.30
+		dread_baseline_add = 25
+		prowess = 2
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 4. REALM: Imperio del Caos Expansivo
+tradition_demon_imperio_caos = {
+	category = realm
+	layers = {
+		0 = martial
+		1 = mediterranean
+		4 = swords.dds
+	}
+
+	parameters = {
+		unrestricted_conquest_cb = yes
+		no_offensive_war_opinion_penalty = yes
+	}
+
+	character_modifier = {
+		casus_belli_cost_mult = -0.50
+		ai_war_chance = 3.0
+		ai_boldness = 75
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 5. WARFARE: Cazadores de Cautivos y Botín
+tradition_demon_cazadores_cautivos = {
+	category = combat
+	layers = {
+		0 = martial
+		1 = mena
+		4 = plunder.dds
+	}
+
+	parameters = {
+		can_raid_regardless_of_government = yes
+		increased_prisoner_capture_chance = yes
+	}
+
+	character_modifier = {
+		raid_speed = 0.30
+		max_loot_mult = 0.30
+		siege_weapon_damage_mult = 0.25
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 6. WARFARE: Forja de Verdugos y Asesinos
+tradition_demon_forja_verdugos = {
+	category = combat
+	layers = {
+		0 = martial
+		1 = western
+		4 = knight.dds
+	}
+
+	parameters = {
+		unlock_maa_segadores_de_sombras = yes
+	}
+
+	character_modifier = {
+		knight_effectiveness_mult = 0.50
+		knight_limit = 2
+		prowess = 3
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 7. RITUAL: Banquete de Depredadores y Bastardos
+tradition_demon_banquete_depredadores = {
+	category = ritual
+	layers = {
+		0 = diplomacy
+		1 = western
+		4 = feast.dds
+	}
+
+	parameters = {
+		free_bastard_legitimization = yes
+		predatory_feasts_active = yes
+	}
+
+	character_modifier = {
+		stress_gain_mult = -0.20
+		fertility = 0.15
+		bastard_opinion = 25
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}
+
+# 8. REGIONAL: Sangre Antigua de las Tierras Sombrías
+tradition_demon_tierras_sombrias = {
+	category = regional
+	layers = {
+		0 = steward
+		1 = western
+		4 = castle.dds
+	}
+
+	character_modifier = {
+		forest_advantage = 5
+		hills_advantage = 5
+		mountains_advantage = 5
+		movement_speed = 0.20
+		supply_duration = 0.30
+		fortification_build_cost_mult = -0.20
+		fortification_build_speed = 0.20
+	}
+
+	county_modifier = {
+		county_opinion_add = 15
+	}
+
+	cost = { prestige = { add = { value = tradition_base_cost } } }
+	ai_will_do = { value = 0 }
+}

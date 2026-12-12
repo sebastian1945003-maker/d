@@ -1,0 +1,261 @@
+# ==============================================================================
+# MECÁNICAS, PULSOS Y EVENTOS DE LA CULTURA 'ANGEL'
+# ==============================================================================
+
+# 1. Pulso Mensual: Ganancia de rasgo virtuoso aleatorio (Slot 6) + Armonía Familiar + XP Territorio
+on_monthly_pulse_character = {
+	on_actions = {
+		angel_culture_monthly_pulse
+	}
+}
+
+angel_culture_monthly_pulse = {
+	trigger = {
+		culture = culture:angel_culture
+		is_alive = yes
+	}
+	effect = {
+		# Slot 1 (Lineage of Light): Armonía Familiar (+100 stats) si está casado o con concubinas
+		if = {
+			limit = {
+				OR = {
+					is_married = yes
+					any_concubine = { is_alive = yes }
+				}
+			}
+			add_character_modifier = {
+				modifier = armonia_familiar
+				years = 1
+			}
+			every_spouse = {
+				limit = { NOT = { has_relation_soulmate = root } }
+				set_relation_soulmate = root
+			}
+			every_concubine = {
+				limit = { NOT = { has_relation_soulmate = root } }
+				set_relation_soulmate = root
+			}
+		}
+
+		# Ethos Armonía: +200% XP de Estilos de Vida si está en territorio de cultura Ángel
+		if = {
+			limit = {
+				exists = location
+				location = { culture = culture:angel_culture }
+			}
+			add_character_modifier = {
+				modifier = armonia_territorio_iluminado_modifier
+				years = 1
+			}
+		}
+
+		# Slot 6 (Virtuous Soul and Body): Gana cada mes un rasgo positivo aleatorio de la lista
+		if = {
+			limit = { is_adult = yes }
+			random_list = {
+				10 = { add_trait = temperate }
+				10 = { add_trait = generous }
+				10 = { add_trait = calm }
+				10 = { add_trait = patient }
+				10 = { add_trait = diligent }
+				10 = { add_trait = humble }
+				10 = { add_trait = deceitful }
+				10 = { add_trait = honest }
+				10 = { add_trait = content }
+				10 = { add_trait = just }
+				10 = { add_trait = zealous }
+				10 = { add_trait = trusting }
+				10 = { add_trait = compassionate }
+				10 = { add_trait = forgiving }
+				10 = { add_trait = diplomat }
+				10 = { add_trait = family_first }
+				10 = { add_trait = august }
+				10 = { add_trait = overseer }
+				10 = { add_trait = gallant }
+				10 = { add_trait = architect }
+				10 = { add_trait = administrator }
+				10 = { add_trait = whole_of_body }
+				10 = { add_trait = scholar }
+				10 = { add_trait = theologian }
+				10 = { add_trait = lifestyle_mystic }
+				10 = { add_trait = lifestyle_physician }
+				10 = { add_trait = lifestyle_herbalist }
+				10 = { add_trait = lifestyle_gardener }
+				10 = { add_trait = pilgrim }
+				10 = { add_trait = hajji }
+				10 = { add_trait = sayyid }
+				10 = { add_trait = crusader_king }
+				10 = { add_trait = poet }
+				10 = { add_trait = herald }
+				10 = { add_trait = loyal }
+				10 = { add_trait = holy_monarch }
+				10 = { add_trait = lifestyle_traveler }
+				10 = { add_trait = governor }
+				10 = { add_trait = knight_errand }
+				10 = { add_trait = wayfarer }
+				10 = { add_trait = voyager }
+				10 = { add_trait = inspector }
+				10 = { add_trait = confucian_education }
+				10 = { add_trait = religious_scholar }
+				10 = { add_trait = follower }
+				10 = { add_trait = faithful_blade }
+				10 = { add_trait = associate }
+			}
+		}
+	}
+}
+
+# 2. Pulso Anual Cultural: Celebraciones comunitarias de Hospitality and Redemption
+on_yearly_pulse_character = {
+	on_actions = {
+		angel_culture_yearly_events
+	}
+}
+
+angel_culture_yearly_events = {
+	trigger = {
+		culture = culture:angel_culture
+		is_adult = yes
+		is_imprisoned = no
+	}
+	effect = {
+		random_list = {
+			65 = { }
+			35 = {
+				trigger_event = angel_culture_event.0002
+			}
+		}
+	}
+}
+
+# 3. Al nacer en 'angel_culture': 0% Inbred + Gemelos al 100%
+on_birth_child = {
+	on_actions = {
+		angel_culture_on_birth_twins
+	}
+}
+
+angel_culture_on_birth_twins = {
+	trigger = {
+		culture = culture:angel_culture
+		NOT = { has_character_flag = angel_culture_gemelo_procesado }
+	}
+	effect = {
+		add_character_flag = angel_culture_gemelo_procesado
+		remove_trait = inbred
+
+		if = {
+			limit = { NOT = { has_trait = twin } }
+			add_trait = twin
+			if = {
+				limit = { exists = root.employer }
+				root.employer = { save_scope_as = corte_gemelo_cultura }
+			}
+			else = {
+				scope:mother = { save_scope_as = corte_gemelo_cultura }
+			}
+
+			create_character = {
+				employer = scope:corte_gemelo_cultura
+				mother = scope:mother
+				father = scope:real_father
+				real_father = scope:real_father
+				genetic_mother = scope:mother
+				genetic_father = scope:real_father
+				age = 0
+				culture = culture:angel_culture
+				faith = root.faith
+				random_traits = yes
+				save_scope_as = gemelo_cultura_angel
+			}
+			scope:gemelo_cultura_angel = {
+				add_character_flag = angel_culture_gemelo_procesado
+				add_trait = twin
+				remove_trait = inbred
+				if = {
+					limit = { exists = root.house }
+					set_house = root.house
+				}
+			}
+		}
+	}
+}
+
+# 4. Slot 1 (Lineage of Light): +10 puntos en todas las habilidades al cumplir 16 años
+on_16th_birthday = {
+	effect = {
+		if = {
+			limit = { culture = culture:angel_culture }
+			add_diplomacy_skill = 10
+			add_martial_skill = 10
+			add_stewardship_skill = 10
+			add_intrigue_skill = 10
+			add_learning_skill = 10
+			add_prowess_skill = 10
+		}
+	}
+}
+
+# 5. Slot 4 (Hospitality and Redemption): Good Heart al liberar prisioneros +25 stats tras festividades
+on_prisoner_released = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:imprisoner
+				scope:imprisoner = { culture = culture:angel_culture }
+			}
+			scope:imprisoner = {
+				add_prestige = 150
+				add_piety = 100
+				add_character_modifier = {
+					modifier = good_heart
+					years = 5
+				}
+			}
+		}
+	}
+}
+
+on_activity_complete = {
+	effect = {
+		if = {
+			limit = { culture = culture:angel_culture }
+			add_stress = -400
+			add_piety = 200
+			add_character_modifier = {
+				modifier = bendicion_festividad_angel
+				years = 5
+			}
+		}
+	}
+}
+
+# 6. Slot 7 (Sacred Liberation): Al ganar guerra, control 100%, conversión y Bodas de Unión
+on_war_won_attacker = {
+	effect = {
+		if = {
+			limit = { culture = culture:angel_culture }
+			every_directly_owned_province = {
+				county = {
+					set_county_culture = culture:angel_culture
+					change_county_control = 100
+				}
+			}
+			if = {
+				limit = { exists = scope:defender }
+				scope:defender = {
+					set_culture = culture:angel_culture
+					every_courtier = {
+						limit = { is_alive = yes NOT = { has_trait = demon } }
+						set_culture = culture:angel_culture
+					}
+					every_vassal_or_below = {
+						limit = { is_alive = yes NOT = { has_trait = demon } }
+						set_culture = culture:angel_culture
+					}
+				}
+			}
+			trigger_event = angel_culture_event.0001
+		}
+	}
+}

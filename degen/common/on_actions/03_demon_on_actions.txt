@@ -1,0 +1,262 @@
+# ==============================================================================
+# PULSO MENSUAL DEL DEMON Y HUMAN DEMON
+# ==============================================================================
+on_monthly_pulse_character = {
+	on_actions = {
+		demon_monthly_pulse
+		absolute_demloyal_faction_block
+	}
+}
+
+demon_monthly_pulse = {
+	trigger = {
+		is_alive = yes
+		OR = {
+			has_trait = demon
+			has_trait = human_demon
+		}
+	}
+
+	effect = {
+		demon_mantener_inmunidad_effect = yes
+
+		# Congela la edad de 'human_demon' para que no envejezca nunca
+		if = {
+			limit = { has_trait = human_demon }
+			if = {
+				limit = { NOT = { has_variable = human_demon_edad_fija } }
+				set_variable = {
+					name = human_demon_edad_fija
+					value = age
+				}
+			}
+			else_if = {
+				limit = { age > var:human_demon_edad_fija }
+				change_age = -1
+			}
+		}
+
+		# Efectos mensuales exclusivos del rasgo 'demon'
+		if = {
+			limit = { has_trait = demon }
+			add_dread = 25
+			add_tyranny = 15
+			add_stress = 50
+
+			add_character_modifier = {
+				modifier = demon_aura_repulsion_modifier
+			}
+
+			# Evento reactivo de repulsión en la corte (20% probabilidad mensual)
+			random_list = {
+				80 = { }
+				20 = {
+					trigger_event = demon_mod_event.0040
+				}
+			}
+
+			if = {
+				limit = {
+					stress >= 100
+					NOT = { has_character_flag = demon_crisis_activa }
+				}
+				add_character_flag = {
+					flag = demon_crisis_activa
+					days = 25
+				}
+				if = {
+					limit = { stress_level >= 3 }
+					trigger_event = demon_mod_event.0003
+				}
+				else_if = {
+					limit = { stress_level = 2 }
+					trigger_event = demon_mod_event.0002
+				}
+				else = {
+					trigger_event = demon_mod_event.0001
+				}
+			}
+		}
+	}
+}
+
+# Impide que personajes con 'absolute_demloyal' se unan a facciones contra un Demon
+absolute_demloyal_faction_block = {
+	trigger = {
+		is_alive = yes
+		has_trait = absolute_demloyal
+		is_a_faction_member = yes
+		exists = liege
+		liege = { has_trait = demon }
+	}
+	effect = {
+		leave_faction = joined_faction
+	}
+}
+
+# ==============================================================================
+# DESCENDENCIA DE 'HUMAN DEMON' (Gemelos de 16 años + 4 rasgos garantizados)
+# ==============================================================================
+on_birth_child = {
+	on_actions = {
+		human_demon_on_birth
+	}
+}
+
+human_demon_on_birth = {
+	trigger = {
+		NOT = { has_character_flag = human_demon_procesado }
+		OR = {
+			scope:mother = { has_trait = human_demon }
+			AND = {
+				exists = scope:real_father
+				scope:real_father = { has_trait = human_demon }
+			}
+		}
+	}
+	effect = {
+		add_character_flag = human_demon_procesado
+		add_trait = human_demon
+		add_trait = absolute_demloyal
+		add_trait = insaciable
+		add_trait = dos_generos
+		remove_trait = inbred
+		change_age = 16
+
+		if = {
+			limit = { NOT = { has_trait = twin } }
+			add_trait = twin
+			if = {
+				limit = { exists = root.employer }
+				root.employer = { save_scope_as = corte_gemelo_demon }
+			}
+			else = {
+				scope:mother = { save_scope_as = corte_gemelo_demon }
+			}
+
+			create_character = {
+				employer = scope:corte_gemelo_demon
+				mother = scope:mother
+				father = scope:real_father
+				real_father = scope:real_father
+				genetic_mother = scope:mother
+				genetic_father = scope:real_father
+				age = 16
+				culture = root.culture
+				faith = root.faith
+				random_traits = yes
+				save_scope_as = gemelo_demoniaco
+			}
+			scope:gemelo_demoniaco = {
+				add_character_flag = human_demon_procesado
+				add_trait = twin
+				add_trait = human_demon
+				add_trait = absolute_demloyal
+				add_trait = insaciable
+				add_trait = dos_generos
+				remove_trait = inbred
+				if = {
+					limit = { exists = root.house }
+					set_house = root.house
+				}
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# BLOQUEO DE CRISIS DE ESTRÉS NORMALES DE CK3 PARA EL DEMON
+# ==============================================================================
+on_stress_level_changed = {
+	on_actions = {
+		demon_override_stress_crisis
+	}
+}
+
+demon_override_stress_crisis = {
+	trigger = {
+		has_trait = demon
+		is_alive = yes
+	}
+	effect = {
+		demon_mantener_inmunidad_effect = yes
+		if = {
+			limit = {
+				stress >= 100
+				NOT = { has_character_flag = demon_crisis_activa }
+			}
+			add_character_flag = {
+				flag = demon_crisis_activa
+				days = 25
+			}
+			if = {
+				limit = { stress_level >= 3 }
+				trigger_event = demon_mod_event.0003
+			}
+			else_if = {
+				limit = { stress_level = 2 }
+				trigger_event = demon_mod_event.0002
+			}
+			else = {
+				trigger_event = demon_mod_event.0001
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# DETECCIÓN AUTOMÁTICA DE ACCIONES MALVADAS (-10 Estrés, +1000 Piedad)
+# ==============================================================================
+on_character_executed = {
+	effect = {
+		if = {
+			limit = { exists = scope:executioner scope:executioner = { has_trait = demon } }
+			scope:executioner = { demon_acto_malvado_recompensa = yes }
+		}
+	}
+}
+
+on_prisoner_tortured = {
+	effect = {
+		if = {
+			limit = { exists = scope:torturer scope:torturer = { has_trait = demon } }
+			scope:torturer = { demon_acto_malvado_recompensa = yes }
+		}
+	}
+}
+
+on_character_imprisoned = {
+	effect = {
+		if = {
+			limit = { exists = scope:imprisoner scope:imprisoner = { has_trait = demon } }
+			scope:imprisoner = { demon_acto_malvado_recompensa = yes }
+		}
+	}
+}
+
+on_death = {
+	effect = {
+		if = {
+			limit = { exists = scope:killer scope:killer = { has_trait = demon NOT = { this = root } } }
+			scope:killer = { demon_acto_malvado_recompensa = yes }
+		}
+	}
+}
+
+on_secret_exposed = {
+	effect = {
+		if = {
+			limit = { exists = scope:exposer scope:exposer = { has_trait = demon } }
+			scope:exposer = { demon_acto_malvado_recompensa = yes }
+		}
+	}
+}
+
+on_raid_action_completed = {
+	effect = {
+		if = {
+			limit = { exists = scope:raider scope:raider = { has_trait = demon } }
+			scope:raider = { demon_acto_malvado_recompensa = yes }
+		}
+	}
+}

@@ -1,0 +1,56 @@
+﻿silenciar_rumores_prision_decision = {
+	picture = "gfx/interface/illustrations/decisions/decision_intrigue.dds"
+	desc = silenciar_rumores_prision_decision_desc
+	selection_tooltip = silenciar_rumores_prision_decision_tooltip
+
+	is_shown = {
+		any_secret = {
+			secret_type = secret_prison_child
+		}
+	}
+
+	is_valid = {
+		custom_description = {
+			text = requiere_prisionero_vivo_trigger
+			any_secret = {
+				secret_type = secret_prison_child
+				exists = secret_target
+				secret_target = {
+					has_variable = progenitor_prision
+					var:progenitor_prision = {
+						is_alive = yes
+						is_imprisoned_by = root
+					}
+				}
+			}
+		}
+		piety >= 150
+	}
+
+	effect = {
+		random_secret = {
+			limit = {
+				secret_type = secret_prison_child
+				exists = secret_target
+				secret_target = {
+					has_variable = progenitor_prision
+					var:progenitor_prision = {
+						is_alive = yes
+						is_imprisoned_by = root
+					}
+				}
+			}
+			save_scope_as = secreto_hijo_prision
+			secret_target = {
+				save_scope_as = hijo_secreto
+				var:progenitor_prision = {
+					save_scope_as = prisionero_testigo
+				}
+			}
+		}
+
+		trigger_event = prisioneros_mod_event.0002
+	}
+
+	ai_check_interval = 0
+}

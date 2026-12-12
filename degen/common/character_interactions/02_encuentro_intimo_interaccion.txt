@@ -1,0 +1,56 @@
+# Interacción de encuentro íntimo normal (Cónyuges, Concubinas, Almas Gemelas, Amantes)
+encuentro_intimo_pareja_interaction = {
+	category = interaction_category_friendly
+	icon = icon_scheme_seduce
+
+	cooldown = { months = 6 }
+
+	is_shown = {
+		NOT = { scope:actor = scope:recipient }
+		scope:actor = {
+			is_adult = yes
+			is_imprisoned = no
+			NOR = {
+				has_trait = celibate
+				has_trait = eunuch
+				has_trait = devoted
+				has_sexuality = asexual
+			}
+		}
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			NOR = {
+				has_trait = celibate
+				has_trait = eunuch
+				has_trait = devoted
+				has_sexuality = asexual
+			}
+			OR = {
+				is_spouse_of = scope:actor
+				is_concubine_of = scope:actor
+				has_relation_lover = scope:actor
+				has_relation_soulmate = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { is_imprisoned = no }
+		scope:recipient = { is_imprisoned = no }
+	}
+
+	on_accept = {
+		scope:recipient = {
+			save_scope_as = pareja_objetivo
+		}
+		scope:actor = {
+			trigger_event = prisioneros_mod_event.0005
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = {
+		base = 0
+	}
+}

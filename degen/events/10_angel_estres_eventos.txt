@@ -1,0 +1,119 @@
+namespace = angel_mod_event
+
+# ==============================================================================
+# NIVEL 1 DE ESTRÉS DEL ÁNGEL: 1 NPC AL AZAR CON 'ABSOLUTE LOYAL' O REPRIMIRSE
+# ==============================================================================
+angel_mod_event.0001 = {
+	type = character_event
+	title = angel_mod_event.0001.t
+	desc = angel_mod_event.0001.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	# Opción A: Bendecir con 'Absolute Loyal' a 1 NPC aleatorio en el mundo
+	option = {
+		name = angel_mod_event.0001.a
+		random_living_character = {
+			limit = {
+				is_alive = yes
+				NOT = { this = root }
+				NOT = { has_trait = demon }
+				NOT = { has_trait = absolute_loyal }
+			}
+			add_trait = absolute_loyal
+		}
+		add_stress = -100
+	}
+
+	# Opción B: Reprimirse y soportar la carga en silencio
+	option = {
+		name = angel_mod_event.0001.b
+		add_stress = 50
+	}
+}
+
+# ==============================================================================
+# NIVEL 2 DE ESTRÉS DEL ÁNGEL: 5 NPCs AL AZAR CON 'ABSOLUTE LOYAL' O REPRIMIRSE
+# ==============================================================================
+angel_mod_event.0002 = {
+	type = character_event
+	title = angel_mod_event.0002.t
+	desc = angel_mod_event.0002.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	# Opción A: Bendecir con 'Absolute Loyal' a 5 NPCs aleatorios en el mundo
+	option = {
+		name = angel_mod_event.0002.a
+		hidden_effect = {
+			while = {
+				count = 5
+				random_living_character = {
+					limit = {
+						is_alive = yes
+						NOT = { this = root }
+						NOT = { has_trait = demon }
+						NOT = { has_trait = absolute_loyal }
+					}
+					add_trait = absolute_loyal
+				}
+			}
+		}
+		add_stress = -200
+	}
+
+	# Opción B: Reprimirse
+	option = {
+		name = angel_mod_event.0002.b
+		add_stress = 75
+	}
+}
+
+# ==============================================================================
+# NIVEL 3 DE ESTRÉS DEL ÁNGEL: 10 NPCs AL AZAR CON 'ABSOLUTE LOYAL' O REPRIMIRSE
+# ==============================================================================
+angel_mod_event.0003 = {
+	type = character_event
+	title = angel_mod_event.0003.t
+	desc = angel_mod_event.0003.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+
+	# Opción A: Bendecir con 'Absolute Loyal' a 10 NPCs aleatorios en el mundo
+	option = {
+		name = angel_mod_event.0003.a
+		hidden_effect = {
+			while = {
+				count = 10
+				random_living_character = {
+					limit = {
+						is_alive = yes
+						NOT = { this = root }
+						NOT = { has_trait = demon }
+						NOT = { has_trait = absolute_loyal }
+					}
+					add_trait = absolute_loyal
+				}
+			}
+		}
+		add_stress = -300
+	}
+
+	# Opción B: Reprimirse (No puede morir por estrés ni ganar rasgos negativos)
+	option = {
+		name = angel_mod_event.0003.b
+		add_stress = 50
+	}
+}

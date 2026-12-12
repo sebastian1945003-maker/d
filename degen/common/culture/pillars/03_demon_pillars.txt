@@ -1,0 +1,35 @@
+# ==============================================================================
+# PILARES DE LA CULTURA DEMON (Ethos, Herencia e Idioma)
+# ==============================================================================
+
+ethos_daemon = {
+	type = ethos
+	is_shown = { always = yes }
+	can_pick = { always = yes }
+
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 30
+		personal_scheme_power_add = 30
+		fertility = 0.20
+		dread_gain_mult = 0.35
+		tyranny_gain_mult = -0.25
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.20
+		monthly_martial_lifestyle_xp_gain_mult = 0.20
+		ai_vengefulness = 100
+		ai_greed = 100
+		ai_honor = -100
+	}
+
+	ai_will_do = { value = 0 }
+}
+
+heritage_primordial_abyssal = {
+	type = heritage
+}
+
+language_high_abyssal = {
+	type = language
+	is_shown = { always = yes }
+	can_pick = { always = yes }
+	ai_will_do = { value = 0 }
+}

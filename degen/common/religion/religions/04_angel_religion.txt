@@ -1,0 +1,110 @@
+angel_religion = {
+	family = rf_abrahamic
+
+	doctrine = abrahamic_hostility_doctrine
+
+	# Doctrinas por defecto
+	doctrine = doctrine_no_head
+	doctrine = doctrine_gender_equal
+	doctrine = doctrine_pluralism_righteous
+	doctrine = doctrine_theocracy_lay_clergy
+
+	doctrine = doctrine_concubines
+	doctrine = doctrine_divorce_approval
+	doctrine = doctrine_bastardry_legitimization
+	doctrine = doctrine_consanguinity_unrestricted
+
+	doctrine = doctrine_homosexuality_accepted
+	doctrine = doctrine_adultery_men_shunned
+	doctrine = doctrine_adultery_women_shunned
+	doctrine = doctrine_kinslaying_shunned
+	doctrine = doctrine_deviancy_shunned
+	doctrine = doctrine_witchcraft_shunned
+
+	doctrine = doctrine_clerical_function_alms_and_pacification
+	doctrine = doctrine_clerical_gender_either
+	doctrine = doctrine_clerical_marriage_allowed
+	doctrine = doctrine_clerical_succession_temporal_appointment
+
+	# Preceptos y Actitudes adicionales por defecto
+	doctrine = doctrine_pilgrimage_mandatory
+	doctrine = doctrine_theism_monotheism
+	doctrine = doctrine_monasticism_encouraged
+	doctrine = doctrine_sacraments_central
+	doctrine = doctrine_family_rites_sacred
+	doctrine = doctrine_usury_discouraged
+	doctrine = doctrine_alcohol_permitted
+	doctrine = doctrine_dietary_temperate_clergy
+
+	graphical_faith = catholic_gfx
+	piety_icon_group = christian
+
+	traits = {
+		virtues = {
+			angel = 5
+			human_angel = 3
+			absolute_loyal = 3
+		}
+		sins = {
+			demon = -10
+			human_demon = -5
+			insalvable = -5
+			absolute_demloyal = -3
+		}
+	}
+
+	faiths = {
+		angel_faith = {
+			color = { 0.95 0.92 0.65 }
+			icon = catholic
+			reformed_icon = catholic
+
+			holy_site = jerusalem
+			holy_site = rome
+			holy_site = constantinople
+			holy_site = antioch
+			holy_site = alexandria
+
+			# LOS 3 TENETS LUMINOSOS
+			doctrine = tenet_holy_pacifism
+			doctrine = tenet_holy_values
+			doctrine = tenet_sanctuary_pure_lineage
+
+			# DOCTRINAS PRINCIPALES
+			doctrine = doctrine_gender_equal
+			doctrine = doctrine_pluralism_righteous
+			doctrine = doctrine_theocracy_lay_clergy
+			doctrine = doctrine_temporal_head
+			doctrine = doctrine_pilgrimage_mandatory
+			doctrine = doctrine_theism_monotheism
+
+			# DOCTRINAS DE MATRIMONIO
+			doctrine = doctrine_concubines
+			doctrine = doctrine_divorce_approval
+			doctrine = doctrine_bastardry_legitimization
+			doctrine = doctrine_consanguinity_unrestricted
+
+			# DOCTRINAS DE CRÍMENES
+			doctrine = doctrine_homosexuality_accepted
+			doctrine = doctrine_deviancy_shunned
+			doctrine = doctrine_adultery_men_shunned
+			doctrine = doctrine_adultery_women_shunned
+			doctrine = doctrine_kinslaying_shunned
+			doctrine = doctrine_witchcraft_shunned
+
+			# DOCTRINAS CLERICALES
+			doctrine = doctrine_clerical_function_alms_and_pacification
+			doctrine = doctrine_clerical_gender_either
+			doctrine = doctrine_clerical_marriage_allowed
+			doctrine = doctrine_clerical_succession_temporal_appointment
+			doctrine = doctrine_monasticism_encouraged
+			doctrine = doctrine_sacraments_central
+
+			# PRECEPTOS VISIBLES
+			doctrine = doctrine_family_rites_sacred
+			doctrine = doctrine_usury_discouraged
+			doctrine = doctrine_alcohol_permitted
+			doctrine = doctrine_dietary_temperate_clergy
+		}
+	}
+}

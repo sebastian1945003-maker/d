@@ -1,0 +1,106 @@
+namespace = angel_precept_event
+
+# ==============================================================================
+# 0001: LA GRAN PEREGRINACIÓN DE LA LUZ (Pilgrimage Mandatory)
+# ==============================================================================
+angel_precept_event.0001 = {
+	type = character_event
+	title = angel_precept_event.0001.t
+	desc = angel_precept_event.0001.desc
+	theme = pilgrimage
+
+	left_portrait = { character = root animation = happiness }
+
+	option = {
+		name = angel_precept_event.0001.a
+		add_trait = pilgrim
+		add_piety = 400
+		add_prestige = 200
+		add_stress = -100
+	}
+
+	option = {
+		name = angel_precept_event.0001.b
+		add_piety = 600
+		add_learning_skill = 1
+	}
+}
+
+# ==============================================================================
+# 0002: EL RITO DE LA UNIDAD FAMILIAR (Family Rites)
+# ==============================================================================
+angel_precept_event.0002 = {
+	type = character_event
+	title = angel_precept_event.0002.t
+	desc = angel_precept_event.0002.desc
+	theme = family
+
+	left_portrait = { character = root animation = happiness }
+
+	option = {
+		name = angel_precept_event.0002.a
+		if = {
+			limit = { exists = dynasty }
+			dynasty = { add_dynasty_prestige = 250 }
+		}
+		every_close_family_member = {
+			limit = { is_alive = yes NOT = { this = root } }
+			add_opinion = { target = root modifier = love_opinion opinion = 25 }
+		}
+		add_piety = 250
+		add_stress = -50
+	}
+}
+
+# ==============================================================================
+# 0003: LA ABOLICIÓN DE LA USURA (Usury Discouraged)
+# ==============================================================================
+angel_precept_event.0003 = {
+	type = character_event
+	title = angel_precept_event.0003.t
+	desc = angel_precept_event.0003.desc
+	theme = stewardship
+
+	trigger = { is_landed = yes }
+
+	left_portrait = { character = root animation = admiration }
+
+	option = {
+		name = angel_precept_event.0003.a
+		add_piety = 500
+		add_trait = generous
+		every_directly_owned_province = {
+			county = { change_county_control = 10 }
+		}
+	}
+
+	option = {
+		name = angel_precept_event.0003.b
+		add_gold = 200
+		add_stewardship_skill = 1
+	}
+}
+
+# ==============================================================================
+# 0004: LA CONSAGRACIÓN DE LOS SACRAMENTOS Y TEMPLANZA (Sacraments & Temperate Clergy)
+# ==============================================================================
+angel_precept_event.0004 = {
+	type = character_event
+	title = angel_precept_event.0004.t
+	desc = angel_precept_event.0004.desc
+	theme = faith
+
+	left_portrait = { character = root animation = happiness }
+
+	option = {
+		name = angel_precept_event.0004.a
+		add_trait = temperate
+		every_courtier = {
+			limit = { is_alive = yes NOT = { has_trait = demon } }
+			remove_trait = drunkard
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		add_piety = 350
+	}
+}

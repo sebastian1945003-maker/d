@@ -1,0 +1,228 @@
+# ==============================================================================
+# MECÁNICAS Y PULSO DE LOS 3 TENETS DE 'ANGEL_FAITH'
+# ==============================================================================
+
+# 1. Pulso Anual: Voto de No Letalidad, Alianza Conyugal, Escala de Virtud y Pool de 30 Eventos
+on_yearly_pulse_character = {
+	on_actions = {
+		angel_faith_yearly_mechanics
+	}
+}
+
+angel_faith_yearly_mechanics = {
+	trigger = {
+		faith = faith:angel_faith
+		is_alive = yes
+	}
+	effect = {
+		# Aplica Voto de No Letalidad (0% bajas letales, 100% captura) y Tesorero de los Pobres
+		add_character_modifier = { modifier = voto_de_no_letalidad years = 2 }
+		add_character_modifier = { modifier = tesorero_de_los_pobres years = 2 }
+
+		# Tenet 3: Alianza Conyugal Bendita (Casado sin amantes)
+		if = {
+			limit = {
+				is_married = yes
+				NOT = { any_relation = { type = lover is_alive = yes } }
+			}
+			if = {
+				limit = { any_spouse = { has_relation_soulmate = root } }
+				add_character_modifier = { modifier = alianza_conyugal_almas_gemelas years = 2 }
+			}
+			else = {
+				add_character_modifier = { modifier = alianza_conyugal_bendita years = 2 }
+			}
+		}
+
+		# Tenet 3: Elevación de Estadísticas de NPC/Jugador según Virtudes
+		if = {
+			limit = {
+				is_adult = yes
+				OR = {
+					has_trait = compassionate
+					has_trait = calm
+					has_trait = forgiving
+					has_trait = just
+					has_trait = generous
+					has_trait = temperate
+					has_trait = humble
+					has_trait = patient
+					has_trait = chaste
+					has_trait = loyal
+					has_trait = brave
+				}
+			}
+			if = {
+				limit = {
+					calc_true_if = {
+						amount >= 3
+						has_trait = compassionate
+						has_trait = calm
+						has_trait = forgiving
+						has_trait = just
+						has_trait = generous
+						has_trait = temperate
+						has_trait = humble
+						has_trait = patient
+						has_trait = chaste
+						has_trait = loyal
+						has_trait = brave
+					}
+				}
+				add_character_modifier = { modifier = luz_de_virtud_encarnada_3 years = 2 }
+			}
+			else_if = {
+				limit = {
+					calc_true_if = {
+						amount >= 2
+						has_trait = compassionate
+						has_trait = calm
+						has_trait = forgiving
+						has_trait = just
+						has_trait = generous
+						has_trait = temperate
+						has_trait = humble
+						has_trait = patient
+						has_trait = chaste
+						has_trait = loyal
+						has_trait = brave
+					}
+				}
+				add_character_modifier = { modifier = luz_de_virtud_encarnada_2 years = 2 }
+			}
+			else = {
+				add_character_modifier = { modifier = luz_de_virtud_encarnada_1 years = 2 }
+			}
+		}
+
+		# Dispara uno de los 30 eventos luminosos (55% probabilidad anual)
+		if = {
+			limit = { is_adult = yes is_imprisoned = no }
+			random_list = {
+				45 = { }
+				55 = {
+					trigger_event = { on_action = angel_faith_pool_30_eventos }
+				}
+			}
+		}
+	}
+}
+
+# 2. Al nacer en 'angel_faith': 0% Inbred + Bendición de Cuna Luminosa + +100 Piedad a padres
+on_birth_child = {
+	on_actions = {
+		angel_faith_on_birth_blessing
+	}
+}
+
+angel_faith_on_birth_blessing = {
+	trigger = {
+		faith = faith:angel_faith
+	}
+	effect = {
+		remove_trait = inbred
+		remove_trait = hideous
+		remove_trait = ugly
+		remove_trait = feeble
+		remove_trait = imbecile
+		add_character_modifier = { modifier = bendicion_de_cuna_luminosa }
+
+		if = {
+			limit = { exists = scope:mother scope:mother = { is_alive = yes } }
+			scope:mother = { add_piety = 100 }
+		}
+		if = {
+			limit = { exists = scope:real_father scope:real_father = { is_alive = yes } }
+			scope:real_father = { add_piety = 100 }
+		}
+	}
+}
+
+# 3. Tenet 1 (Holy Pacifism): Recompensa por liberar prisioneros (+250 Piedad, +150 Prestigio, -30 Estrés) y castigo por ejecutar/torturar
+on_prisoner_released = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:imprisoner
+				scope:imprisoner = { faith = faith:angel_faith }
+			}
+			scope:imprisoner = {
+				add_piety = 250
+				add_prestige = 150
+				add_stress = -30
+			}
+		}
+	}
+}
+
+on_character_executed = {
+	effect = {
+		if = {
+			limit = { exists = scope:executioner scope:executioner = { faith = faith:angel_faith } }
+			scope:executioner = {
+				add_piety = -500
+				add_stress = 60
+			}
+		}
+	}
+}
+
+on_prisoner_tortured = {
+	effect = {
+		if = {
+			limit = { exists = scope:torturer scope:torturer = { faith = faith:angel_faith } }
+			scope:torturer = {
+				add_piety = -500
+				add_stress = 60
+			}
+		}
+	}
+}
+
+# Pool de los 30 Eventos Luminosos (8 Tenet 1 + 12 Tenet 2 + 10 Tenet 3)
+angel_faith_pool_30_eventos = {
+	random_events = {
+		# Tenet 1: Holy Pacifism (8 Eventos: 1001 - 1008)
+		100 = angel_t1_event.1001
+		100 = angel_t1_event.1002
+		100 = angel_t1_event.1003
+		100 = angel_t1_event.1004
+		100 = angel_t1_event.1005
+		100 = angel_t1_event.1006
+		100 = angel_t1_event.1007
+		100 = angel_t1_event.1008
+
+		# Tenet 2: Holy Values (12 Eventos: 2001 - 2012)
+		100 = angel_t2_event.2001
+		100 = angel_t2_event.2002
+		100 = angel_t2_event.2003
+		100 = angel_t2_event.2004
+		100 = angel_t2_event.2005
+		100 = angel_t2_event.2006
+		100 = angel_t2_event.2007
+		100 = angel_t2_event.2008
+		100 = angel_t2_event.2009
+		100 = angel_t2_event.2010
+		100 = angel_t2_event.2011
+		100 = angel_t2_event.2012
+
+		# Tenet 3: Holy Lineage (10 Eventos: 3001 - 3010)
+		100 = angel_t3_event.3001
+		100 = angel_t3_event.3002
+		100 = angel_t3_event.3003
+		100 = angel_t3_event.3004
+		100 = angel_t3_event.3005
+		100 = angel_t3_event.3006
+		100 = angel_t3_event.3007
+		100 = angel_t3_event.3008
+		100 = angel_t3_event.3009
+		100 = angel_t3_event.3010
+
+		# Preceptos de la Religión Ángel (4 Eventos: 0001 - 0004)
+		100 = angel_precept_event.0001
+		100 = angel_precept_event.0002
+		100 = angel_precept_event.0003
+		100 = angel_precept_event.0004
+
+	}
+}

@@ -1,0 +1,196 @@
+namespace = angel_mod_event
+
+# ==============================================================================
+# EVENTO 0010: ENTREGA DE TÍTULOS Y RENUNCIA SAGRADA AL ÁNGEL
+# ==============================================================================
+angel_mod_event.0010 = {
+	type = character_event
+	title = angel_mod_event.0010.t
+	desc = angel_mod_event.0010.desc
+	theme = faith
+
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:angel_donante_titulo animation = admiration }
+
+	option = {
+		name = angel_mod_event.0010.a
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = cambio_titulo_angel
+		}
+		scope:angel_donante_titulo = {
+			every_held_title = {
+				change_title_holder = {
+					holder = root
+					change = scope:cambio_titulo_angel
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:cambio_titulo_angel
+
+		scope:angel_donante_titulo = {
+			set_employer = root
+			add_trait = devoted
+			add_trait = absolute_loyal
+			add_character_modifier = {
+				modifier = angel_renuncia_mundana_modifier
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# EVENTO 0011: OBLITERATE (DESTRUCCIÓN TOTAL DE UN DEMON)
+# ==============================================================================
+angel_mod_event.0011 = {
+	type = character_event
+	title = angel_mod_event.0011.t
+	desc = angel_mod_event.0011.desc
+	theme = faith
+
+	override_background = { reference = temple }
+
+	left_portrait = { character = root animation = ecstasy }
+	right_portrait = { character = scope:demon_objetivo_obliterate animation = terror }
+
+	option = {
+		name = angel_mod_event.0011.a
+
+		scope:demon_objetivo_obliterate = {
+			remove_trait = demon
+			death = {
+				death_reason = death_vanished
+				killer = root
+			}
+		}
+
+		add_piety = 10000
+		add_prestige = 10000
+		if = {
+			limit = { exists = dynasty }
+			dynasty = { add_dynasty_prestige = 5000 }
+		}
+		change_influence = 5000
+		add_character_modifier = {
+			modifier = angel_obliterate_gloria_modifier
+		}
+	}
+}
+
+# ==============================================================================
+# EVENTO 0012: RESURRECCIÓN CELESTIAL A LOS 16 AÑOS CON 'ABSOLUTE LOYAL'
+# ==============================================================================
+angel_mod_event.0012 = {
+	type = character_event
+	title = angel_mod_event.0012.t
+	desc = angel_mod_event.0012.desc
+	theme = faith
+
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:difunto_a_revivir animation = idle }
+
+	option = {
+		name = angel_mod_event.0012.a
+
+		create_character = {
+			template = scope:difunto_a_revivir
+			employer = root
+			age = 16
+			culture = scope:difunto_a_revivir.culture
+			faith = scope:difunto_a_revivir.faith
+			gender = scope:difunto_a_revivir
+			save_scope_as = personaje_resucitado
+		}
+
+		scope:personaje_resucitado = {
+			if = {
+				limit = { exists = scope:difunto_a_revivir.house }
+				set_house = scope:difunto_a_revivir.house
+			}
+			remove_trait = ill
+			remove_trait = pneumonic
+			remove_trait = bubonic_plague
+			remove_trait = wounded_1
+			remove_trait = wounded_2
+			remove_trait = wounded_3
+			remove_trait = maimed
+			remove_trait = infirm
+			remove_trait = incapable
+			add_trait = absolute_loyal
+			add_opinion = {
+				target = root
+				modifier = love_opinion
+				opinion = 100
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# EVENTO 0013: ENCUENTRO CELESTIAL (Sin embarazo + Bendición + Clon Human Angel)
+# ==============================================================================
+angel_mod_event.0013 = {
+	type = character_event
+	title = angel_mod_event.0013.t
+	desc = angel_mod_event.0013.desc
+	theme = seduce
+
+	override_background = { reference = bedchamber }
+
+	left_portrait = { character = root animation = love outfit_tags = { no_clothes } }
+	right_portrait = { character = scope:angel_pareja_celestial animation = ecstasy outfit_tags = { no_clothes } }
+
+	option = {
+		name = angel_mod_event.0013.a
+
+		had_sex_with_effect = {
+			CHARACTER = scope:angel_pareja_celestial
+			PREGNANCY_CHANCE = 0
+		}
+
+		scope:angel_pareja_celestial = {
+			add_character_modifier = {
+				modifier = angel_bendicion_salud_modifier
+			}
+			add_opinion = {
+				target = root
+				modifier = love_opinion
+				opinion = 100
+			}
+			remove_trait = ugly
+			remove_trait = hideous
+			add_trait = beauty_good_3
+			add_stress = -400
+			add_trait = absolute_loyal
+		}
+
+		create_character = {
+			employer = root
+			age = 16
+			culture = root.culture
+			faith = root.faith
+			gender = scope:angel_pareja_celestial
+			random_traits = no
+			save_scope_as = clon_human_angel
+		}
+
+		scope:clon_human_angel = {
+			add_character_flag = human_angel_procesado
+			copy_inheritable_appearance_from = scope:angel_pareja_celestial
+			if = {
+				limit = { root = { is_female = yes } }
+				set_mother = root
+			}
+			else = {
+				set_father = root
+			}
+			if = {
+				limit = { exists = root.house }
+				set_house = root.house
+			}
+			add_trait = absolute_loyal
+			add_trait = human_angel
+		}
+	}
+}

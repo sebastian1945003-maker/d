@@ -1,0 +1,33 @@
+# ==============================================================================
+# DISPARADOR INMEDIATO DE CRISIS PARA EL RASGO 'INSACIABLE'
+# ==============================================================================
+insaciable_override_stress_crisis = {
+	trigger = {
+		has_trait = insaciable
+		is_alive = yes
+		is_imprisoned = no
+	}
+	effect = {
+		if = {
+			limit = {
+				stress >= 100
+				NOT = { has_character_flag = insaciable_evento_en_curso }
+			}
+			add_character_flag = {
+				flag = insaciable_evento_en_curso
+				days = 6
+			}
+			if = {
+				limit = { stress_level >= 3 }
+				trigger_event = insaciable_mod_event.0004
+			}
+			else_if = {
+				limit = { stress_level = 2 }
+				trigger_event = insaciable_mod_event.0003
+			}
+			else = {
+				trigger_event = insaciable_mod_event.0002
+			}
+		}
+	}
+}

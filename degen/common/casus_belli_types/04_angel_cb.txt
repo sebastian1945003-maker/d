@@ -1,0 +1,238 @@
+# ==============================================================================
+# CASUS BELLI DE GUERRA SANTA INCRUENTA Y GRAN GUERRA SANTA SIN LÍMITES (ANGEL)
+# ==============================================================================
+
+# 1. Guerra Santa de la Luz (Sin límite por vida, sin distancia, sin condiciones)
+angel_holy_war_cb = {
+	icon = religious
+	group = religious
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allowed_for_character = {
+		faith = faith:angel_faith
+	}
+
+	allowed_against_character = {
+		NOT = { faith = faith:angel_faith }
+	}
+
+	target_titles = all
+	target_title_tier = all
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+
+	valid_to_start = {
+		scope:attacker = { faith = faith:angel_faith }
+		scope:defender = { NOT = { faith = faith:angel_faith } }
+	}
+
+	should_invalidate = {
+		NOT = {
+			any_in_list = {
+				list = target_titles
+				any_in_de_jure_hierarchy = {
+					tier = tier_county
+					holder = {
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest_holy_war
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+			every_in_de_jure_hierarchy = {
+				limit = {
+					tier = tier_county
+					holder = {
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:change
+				}
+				set_county_faith = faith:angel_faith
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		scope:attacker = {
+			add_piety = 500
+			add_prestige = 500
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = county_conquest_cb_white_peace_desc
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+	}
+
+	on_defeat_desc = {
+		desc = county_conquest_cb_defeat_desc
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+	}
+
+	war_score_from_battles_factor = 1.5
+	full_occupation_by_defender_gives_victory = yes
+	full_occupation_by_attacker_gives_victory = yes
+
+	ai_score = { value = 50 }
+}
+
+# 2. Gran Guerra Santa de la Luz (Conquista de Reino entero, cero cooldown, cero condiciones)
+angel_great_holy_war_cb = {
+	icon = great_holy_war
+	group = religious
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allowed_for_character = {
+		faith = faith:angel_faith
+	}
+
+	allowed_against_character = {
+		NOT = { faith = faith:angel_faith }
+	}
+
+	target_titles = all
+	target_title_tier = kingdom
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+
+	valid_to_start = {
+		scope:attacker = { faith = faith:angel_faith }
+		scope:defender = { NOT = { faith = faith:angel_faith } }
+	}
+
+	should_invalidate = {
+		NOT = {
+			any_in_list = {
+				list = target_titles
+				any_in_de_jure_hierarchy = {
+					tier = tier_county
+					holder = {
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		scope:attacker = {
+			trigger_event = angel_t1_event.1003
+		}
+	}
+
+	on_victory_desc = {
+		desc = county_conquest_cb_victory_desc
+	}
+
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest_holy_war
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+			every_in_de_jure_hierarchy = {
+				limit = {
+					tier = tier_county
+					holder = {
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:change
+				}
+				set_county_faith = faith:angel_faith
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		scope:attacker = {
+			add_piety = 1500
+			add_prestige = 1500
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = county_conquest_cb_white_peace_desc
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+	}
+
+	on_defeat_desc = {
+		desc = county_conquest_cb_defeat_desc
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+	}
+
+	war_score_from_battles_factor = 1.5
+	full_occupation_by_defender_gives_victory = yes
+	full_occupation_by_attacker_gives_victory = yes
+
+	ai_score = { value = 100 }
+}

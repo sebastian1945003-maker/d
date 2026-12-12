@@ -1,0 +1,96 @@
+# ==============================================================================
+# FILTROS DE RANGO PARA EL RASGO INSACIABLE (NIVELES 1, 2 Y 3)
+# ==============================================================================
+
+# NIVEL 1: Mismo rango o inferior (Sin tierras -> Sin tierras; Barón -> <= Barón; ...; Hegemón -> <= Hegemón)
+insaciable_rango_valido_lvl1 = {
+	is_adult = yes
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = root }
+	OR = {
+		# Sin tierras / Aventurero solo con sin tierras
+		AND = {
+			root = { highest_held_title_tier < tier_barony }
+			highest_held_title_tier < tier_barony
+		}
+		# Barón con Barón o inferior
+		AND = {
+			root = { highest_held_title_tier = tier_barony }
+			highest_held_title_tier <= tier_barony
+		}
+		# Conde con Conde o inferior
+		AND = {
+			root = { highest_held_title_tier = tier_county }
+			highest_held_title_tier <= tier_county
+		}
+		# Duque con Duque o inferior
+		AND = {
+			root = { highest_held_title_tier = tier_duchy }
+			highest_held_title_tier <= tier_duchy
+		}
+		# Rey con Rey o inferior
+		AND = {
+			root = { highest_held_title_tier = tier_kingdom }
+			highest_held_title_tier <= tier_kingdom
+		}
+		# Emperador con Emperador o inferior
+		AND = {
+			root = { highest_held_title_tier = tier_empire }
+			highest_held_title_tier <= tier_empire
+		}
+		# Hegemón con Hegemón o inferior
+		AND = {
+			root = { highest_held_title_tier = tier_hegemony }
+			highest_held_title_tier <= tier_hegemony
+		}
+	}
+}
+
+# NIVEL 2: Hasta 1 rango superior o inferior (Sin tierras -> <= Barón; Barón -> <= Conde; ...; Emperador/Hegemón -> <= Hegemón)
+insaciable_rango_valido_lvl2 = {
+	is_adult = yes
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = root }
+	OR = {
+		# Sin tierras / Aventurero hasta Barón
+		AND = {
+			root = { highest_held_title_tier < tier_barony }
+			highest_held_title_tier <= tier_barony
+		}
+		# Barón hasta Conde
+		AND = {
+			root = { highest_held_title_tier = tier_barony }
+			highest_held_title_tier <= tier_county
+		}
+		# Conde hasta Duque
+		AND = {
+			root = { highest_held_title_tier = tier_county }
+			highest_held_title_tier <= tier_duchy
+		}
+		# Duque hasta Rey
+		AND = {
+			root = { highest_held_title_tier = tier_duchy }
+			highest_held_title_tier <= tier_kingdom
+		}
+		# Rey hasta Emperador
+		AND = {
+			root = { highest_held_title_tier = tier_kingdom }
+			highest_held_title_tier <= tier_empire
+		}
+		# Emperador o Hegemón hasta Hegemón (rango máximo)
+		AND = {
+			root = { highest_held_title_tier >= tier_empire }
+			highest_held_title_tier <= tier_hegemony
+		}
+	}
+}
+
+# NIVEL 3: Cualquier NPC sin importar su rango
+insaciable_rango_valido_lvl3 = {
+	is_adult = yes
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = root }
+}
